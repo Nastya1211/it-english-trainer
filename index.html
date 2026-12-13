@@ -1,0 +1,1937 @@
+<!doctype html>
+<html lang="uk">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+<title>Мій IT English тренажер</title>
+<meta name="claude:search" content="Тренажер англійської для IT і підготовки до співбесіди Junior Frontend Developer. Слова з озвученням, флешкартки, тести, питання з відповідями та прогрес. Інтерфейс українською.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@600&display=swap" rel="stylesheet">
+<style>
+/* Макет: вузька колонка, шапка з рівнем, картки та акордеони. Навмисно лише світла тема (побажання користувача). */
+:root{--bg:#f3f6fb;--card:#fff;--ink:#172040;--mute:#59637f;--line:#dde3f0;--accent:#2f56e0;--soft:#e9eeff;--teal:#0b7a6b;--teal-soft:#dff4ef;--amber:#a85400;--amber-soft:#fdeedb;--ok:#14743f;--ok-soft:#e1f5e8;--bad:#b4232f;--bad-soft:#fde8ea;
+--body:Onest,system-ui,sans-serif;--display:Unbounded,Onest,system-ui,sans-serif;color-scheme:light}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body)}
+*{box-sizing:border-box}
+.wrap{max-width:860px;margin:0 auto;padding-block:16px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:20px}
+.brand{font:600 15px var(--display);color:var(--ink);text-decoration:none}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+h1{font:600 clamp(22px,5vw,30px)/1.25 var(--display);margin:8px 0;text-wrap:balance}
+h2{font-size:19px;margin:28px 0 10px}
+p{margin:6px 0}
+.mute{color:var(--mute)}.small{font-size:14px}
+button,select,.btn{font:500 15px var(--body);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-height:40px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;justify-content:center}
+button:hover,.btn:hover{border-color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.on{background:var(--soft);border-color:var(--accent);color:var(--accent)}
+.say{min-height:34px;padding:4px 10px;font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));margin-top:16px}
+.big{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:6px;min-width:0}
+.tile:hover{border-color:var(--accent)}
+.tile strong{font-size:18px}
+.big .tile{padding:28px 24px;min-height:210px;justify-content:flex-end}
+.big .tile strong{font:600 21px/1.3 var(--display)}
+.v{background:var(--teal-soft);border-color:transparent}.v strong,.v .glyph{color:var(--teal)}
+.i{background:var(--amber-soft);border-color:transparent}.i strong,.i .glyph{color:var(--amber)}
+.glyph{font:600 40px var(--display);margin-bottom:auto}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:9px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:10px;min-width:0;overflow-wrap:anywhere}
+.head{display:flex;gap:10px;justify-content:space-between;align-items:flex-start}
+.head>div{min-width:0}
+.word{font-size:20px;font-weight:700}
+.tag{font-size:12px;font-weight:600;border-radius:6px;padding:2px 7px;background:var(--soft);color:var(--accent)}
+.tag.sheet{background:var(--amber-soft);color:var(--amber)}
+.tag.done{background:var(--ok-soft);color:var(--ok)}
+.ex{border-top:1px solid var(--line);margin-top:10px;padding-top:8px}
+details summary{cursor:pointer;list-style:none;font-weight:600}
+details summary::-webkit-details-marker{display:none}
+.block{margin-top:12px}
+.label{font-size:13px;font-weight:600;color:var(--mute)}
+ul{margin:4px 0;padding-left:20px}
+.flash{width:100%;min-height:250px;flex-direction:column;border-radius:20px;padding:24px;text-align:center;white-space:normal;margin:12px 0}
+.flash .word{font-size:30px}
+.opt{width:100%;justify-content:flex-start;text-align:left;margin-top:8px;padding:12px 14px}
+.opt.right{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.opt:disabled{cursor:default}
+.score{font:600 52px var(--display);color:var(--accent)}
+textarea{width:100%;min-height:80px;font:13px monospace;border:1px solid var(--line);border-radius:10px;padding:8px}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));margin:auto;max-width:420px;background:var(--ink);color:#fff;border-radius:10px;padding:10px 14px;text-align:center}
+</style>
+<div class="wrap">
+<header>
+  <a class="brand" href="#home">IT English тренажер</a>
+  <div class="tools">
+    <label class="small mute" for="level">Мій рівень</label>
+    <select id="level"><option value="1">Beginner (A1–A2)</option><option value="2">Pre-Intermediate (A2–B1)</option><option value="3">Intermediate (B1–B2)</option></select>
+    <a class="btn" href="#progress">Прогрес</a>
+  </div>
+</header>
+<main id="view"><p>Завантаження…</p></main>
+</div>
+<div id="toast" role="status" hidden></div>
+<script>// Формат рядка: слово | вимова (ВЕЛИКІ літери = наголос) | переклад | приклад | переклад прикладу | рівень 1-3
+// Щоб додати слово, допишіть рядок у потрібну категорію.
+window.WORDS = {
+basic: { title:'Basic English', uk:'Базова англійська', list:`
+learn|льорн|вчити|I learn English every day.|Я вчу англійську щодня.|1
+work|уорк|працювати, робота|I work from home.|Я працюю з дому.|1
+know|ноу|знати|I know HTML and CSS.|Я знаю HTML і CSS.|1
+want|уонт|хотіти|I want to be a developer.|Я хочу бути розробником.|1
+need|нід|потребувати|I need more practice.|Мені потрібно більше практики.|1
+help|хелп|допомагати|Can you help me?|Ви можете мені допомогти?|1
+make|мейк|робити, створювати|I make simple websites.|Я роблю прості сайти.|1
+use|юз|використовувати|I use React in my projects.|Я використовую React у своїх проєктах.|1
+build|білд|будувати, створювати|I build web apps.|Я створюю вебзастосунки.|1
+understand|андерСТЕНД|розуміти|I understand the question.|Я розумію запитання.|1
+repeat|ріПІТ|повторити|Could you repeat that, please?|Повторіть, будь ласка.|1
+question|КВЕСчен|запитання|That is a good question.|Це гарне запитання.|1
+answer|ЕНсер|відповідь|Let me think about the answer.|Дайте мені подумати над відповіддю.|1
+because|біКОЗ|тому що|I like frontend because I see the result.|Мені подобається фронтенд, бо я бачу результат.|1
+usually|ЮЖуелі|зазвичай|I usually start with the layout.|Зазвичай я починаю з макета.|2
+already|олРЕДі|вже|I have already finished the task.|Я вже закінчив завдання.|2
+however|хауЕвер|однак|It works; however, it is slow.|Це працює, однак повільно.|2
+improve|імПРУВ|покращувати|I want to improve my English.|Я хочу покращити свою англійську.|2
+explain|іксПЛЕЙН|пояснювати|I can explain my code.|Я можу пояснити свій код.|2
+experience|іксПІріенс|досвід|I have some experience with JavaScript.|У мене є певний досвід із JavaScript.|2
+although|олДОУ|хоча|Although I am a junior, I learn fast.|Хоча я джуніор, я швидко вчуся.|3
+achieve|еЧІВ|досягати|I want to achieve this goal.|Я хочу досягти цієї мети.|3` },
+it: { title:'IT Vocabulary', uk:'Професійна IT-лексика', list:`
+code|коуд|код|I write clean code.|Я пишу чистий код.|1
+bug|баг|помилка в програмі|I found a bug.|Я знайшов баг.|1
+file|файл|файл|Open this file.|Відкрийте цей файл.|1
+app|еп|застосунок|This app helps me learn.|Цей застосунок допомагає мені вчитися.|1
+website|УЕБсайт|вебсайт|The website loads fast.|Сайт швидко завантажується.|1
+developer|діВЕлопер|розробник|I am a junior developer.|Я розробник-початківець.|1
+feature|ФІчер|функція, можливість|We added a new feature.|Ми додали нову функцію.|1
+user|ЮЗер|користувач|The user clicks the button.|Користувач натискає кнопку.|1
+error|Ерор|помилка|I see an error in the console.|Я бачу помилку в консолі.|1
+test|тест|тест, тестувати|I test my code before release.|Я тестую код перед релізом.|1
+variable|ВЕЕріебл|змінна|This variable stores the name.|Ця змінна зберігає ім'я.|2
+function|ФАНКшн|функція|This function returns a number.|Ця функція повертає число.|2
+array|еРЕЙ|масив|The array has three items.|Масив має три елементи.|2
+loop|луп|цикл|I use a loop to check each item.|Я використовую цикл, щоб перевірити кожен елемент.|2
+debug|діБАГ|налагоджувати|I debug code in DevTools.|Я налагоджую код у DevTools.|2
+deploy|діПЛОЙ|розгортати, викладати|We deploy the app on Friday.|Ми викладаємо застосунок у п'ятницю.|2
+library|ЛАЙбрері|бібліотека|React is a UI library.|React — це бібліотека інтерфейсів.|2
+framework|ФРЕЙМуорк|фреймворк|Next.js is a React framework.|Next.js — це фреймворк для React.|2
+requirement|ріКВАЙЕРмент|вимога|The requirements changed.|Вимоги змінилися.|2
+performance|перФОРменс|продуктивність|We improved performance.|Ми покращили продуктивність.|3
+maintain|мейнТЕЙН|підтримувати (код)|This code is easy to maintain.|Цей код легко підтримувати.|3
+scalable|СКЕЙлебл|масштабований|We need a scalable solution.|Нам потрібне масштабоване рішення.|3
+refactor|ріФЕКтор|переписувати чистіше|I refactored the old component.|Я відрефакторив старий компонент.|3
+dependency|діПЕНденсі|залежність|Update the dependencies.|Оновіть залежності.|3` },
+frontend: { title:'Frontend Development', uk:'HTML, CSS, JavaScript, React', list:`
+button|БАтн|кнопка|Click the button.|Натисніть кнопку.|1
+page|пейдж|сторінка|This page has a header.|Ця сторінка має шапку.|1
+layout|ЛЕЙаут|макет, розташування|I use Flexbox for the layout.|Я використовую Flexbox для макета.|1
+style|стайл|стиль|I added a new style.|Я додав новий стиль.|1
+color|КАлер|колір|Change the text color.|Змініть колір тексту.|1
+tag|тег|тег|The p tag is for a paragraph.|Тег p — для абзацу.|1
+link|лінк|посилання|The link opens a new page.|Посилання відкриває нову сторінку.|1
+form|форм|форма|The form has two fields.|Форма має два поля.|1
+element|ЕЛемент|елемент|Select the element.|Виберіть елемент.|1
+browser|БРАУзер|браузер|It works in every browser.|Це працює в кожному браузері.|1
+responsive|ріСПОНсів|адаптивний|My site is responsive.|Мій сайт адаптивний.|2
+selector|сіЛЕКтор|селектор|This selector targets all buttons.|Цей селектор вибирає всі кнопки.|2
+component|комПОУнент|компонент|I created a reusable component.|Я створив компонент для повторного використання.|2
+state|стейт|стан|The state changes after a click.|Стан змінюється після кліку.|2
+props|пропс|властивості (вхідні дані)|We pass data through props.|Ми передаємо дані через props.|2
+event|іВЕНТ|подія|The click event fires.|Спрацьовує подія кліку.|2
+hook|хук|хук|useState is a React hook.|useState — це хук React.|2
+render|РЕНдер|відмальовувати|React renders the component again.|React відмальовує компонент знову.|2
+fetch|феч|отримувати (дані)|We fetch data from the server.|Ми отримуємо дані з сервера.|2
+accessibility|аксесеБІліті|доступність|Semantic HTML improves accessibility.|Семантичний HTML покращує доступність.|3
+asynchronous|ейСІНКронес|асинхронний|The request is asynchronous.|Запит асинхронний.|3
+reusable|ріЮЗебл|придатний до повторного використання|Make the code reusable.|Зробіть код придатним для повторного використання.|3
+hydration|хайДРЕЙшн|гідратація (оживлення HTML)|Hydration makes the page interactive.|Гідратація робить сторінку інтерактивною.|3` },
+backend: { title:'Backend Development', uk:'Node.js, API, бази даних', list:`
+server|СЕРвер|сервер|The server sends the data.|Сервер надсилає дані.|1
+data|ДЕЙта|дані|We save user data.|Ми зберігаємо дані користувача.|1
+database|ДЕЙтабейс|база даних|The database stores orders.|База даних зберігає замовлення.|1
+request|ріКВЕСТ|запит|The client sends a request.|Клієнт надсилає запит.|1
+response|ріСПОНС|відповідь сервера|The response has a status code.|Відповідь має код статусу.|1
+save|сейв|зберігати|Save the changes.|Збережіть зміни.|1
+password|ПАСуорд|пароль|Never store a plain password.|Ніколи не зберігайте пароль відкритим текстом.|1
+login|ЛОГін|вхід|The login page is ready.|Сторінка входу готова.|1
+API|ей-пі-АЙ|програмний інтерфейс|Our app uses a weather API.|Наш застосунок використовує API погоди.|2
+endpoint|ЕНДпойнт|кінцева точка API|This endpoint returns all users.|Ця точка повертає всіх користувачів.|2
+route|рут|маршрут|I added a new route.|Я додав новий маршрут.|2
+query|КВІрі|запит до бази|This query is slow.|Цей запит повільний.|2
+schema|СКІма|схема даних|The schema has a name field.|Схема має поле name.|2
+middleware|МІДлуеа|проміжна функція|Middleware checks the token.|Проміжна функція перевіряє токен.|2
+token|ТОУкен|токен|The server creates a token.|Сервер створює токен.|2
+authentication|осентіКЕЙшн|автентифікація (хто ви)|Authentication uses a password.|Автентифікація використовує пароль.|3
+authorization|осерайЗЕЙшн|авторизація (що вам можна)|Authorization checks your role.|Авторизація перевіряє вашу роль.|3
+pagination|педжіНЕЙшн|поділ на сторінки|Pagination loads ten items.|Пагінація завантажує десять елементів.|3
+validation|веліДЕЙшн|перевірка даних|Validation runs on the server.|Перевірка виконується на сервері.|3
+caching|КЕШінг|кешування|Caching makes the API faster.|Кешування пришвидшує API.|3` },
+comm: { title:'Communication', uk:'Спілкування з колегами', list:`
+hello|хеЛОУ|вітаю|Hello, nice to meet you.|Вітаю, приємно познайомитися.|1
+ask|аск|запитувати|Can I ask a question?|Можна запитати?|1
+agree|еГРІ|погоджуватися|I agree with you.|Я з вами згоден.|1
+sorry|СОРі|вибачте|Sorry, I did not catch that.|Вибачте, я не розчув.|1
+thanks|сенкс|дякую|Thanks for your help.|Дякую за допомогу.|1
+share|шеа|ділитися|Can you share your screen?|Можете поділитися екраном?|1
+call|кол|дзвінок|We have a call at ten.|У нас дзвінок о десятій.|1
+suggest|седЖЕСТ|пропонувати|I suggest a simpler way.|Я пропоную простіший спосіб.|2
+clarify|КЛЕРіфай|уточнити|Can you clarify the task?|Можете уточнити завдання?|2
+discuss|дісКАС|обговорювати|Let's discuss it tomorrow.|Обговорімо це завтра.|2
+feedback|ФІДбек|відгук|Thanks for the feedback.|Дякую за відгук.|2
+update|АПдейт|новини по роботі, оновлення|Here is my update.|Ось мої новини.|2
+stuck|стак|застряглий|I am stuck on this bug.|Я застряг на цьому багу.|2
+teammate|ТІМмейт|колега по команді|My teammate reviewed my code.|Колега перевірив мій код.|2
+follow up|ФОЛоу ап|повернутися до питання|I will follow up by email.|Я повернуся до цього листом.|3
+reach out|річ АУТ|звернутися|Feel free to reach out.|Звертайтеся без вагань.|3
+compromise|КОМпремайз|компроміс|We found a compromise.|Ми знайшли компроміс.|3
+I see your point|ай сі йо ПОЙНТ|я розумію вашу думку|I see your point, but I have a question.|Я розумію вашу думку, але маю запитання.|3` },
+office: { title:'Work & Office', uk:'Робочі процеси та офіс', list:`
+task|таск|завдання|I finished the task.|Я закінчив завдання.|1
+team|тім|команда|Our team has five people.|У нашій команді п'ять людей.|1
+meeting|МІТінг|зустріч|The meeting starts at nine.|Зустріч починається о дев'ятій.|1
+office|ОФіс|офіс|I go to the office twice a week.|Я ходжу в офіс двічі на тиждень.|1
+manager|МЕНеджер|керівник|My manager gives me tasks.|Керівник дає мені завдання.|1
+project|ПРОджект|проєкт|This is my first project.|Це мій перший проєкт.|1
+schedule|СКЕджул|розклад|I have a flexible schedule.|У мене гнучкий графік.|1
+deadline|ДЕДлайн|крайній термін|The deadline is Friday.|Крайній термін — п'ятниця.|2
+sprint|спрінт|спринт|A sprint takes two weeks.|Спринт триває два тижні.|2
+stand-up|СТЕНДап|щоденна коротка зустріч|I speak at the daily stand-up.|Я виступаю на щоденній зустрічі.|2
+review|ріВ'Ю|перевірка|Code review helps me learn.|Перевірка коду допомагає мені вчитися.|2
+release|ріЛІС|реліз, випуск|The release is next week.|Реліз наступного тижня.|2
+priority|прайОРіті|пріоритет|This bug has high priority.|Цей баг має високий пріоритет.|2
+ticket|ТІкет|задача в трекері|I took a new ticket.|Я взяв нову задачу.|2
+estimate|ЕСтімейт|оцінити (час)|Can you estimate this task?|Можете оцінити це завдання?|3
+backlog|БЕКлог|список майбутніх задач|It is in the backlog.|Це в списку майбутніх задач.|3
+blocker|БЛОКер|перешкода|I have no blockers today.|Сьогодні в мене немає перешкод.|3
+onboarding|ОНбордінг|адаптація новачка|Onboarding takes two weeks.|Адаптація триває два тижні.|3` },
+job: { title:'Job Search', uk:'Пошук роботи та працевлаштування', list:`
+job|джоб|робота, посада|I am looking for a job.|Я шукаю роботу.|1
+interview|ІНтерв'ю|співбесіда|I have an interview tomorrow.|Завтра в мене співбесіда.|1
+resume|РЕЗюмей|резюме|I sent my resume.|Я надіслав резюме.|1
+company|КАМпені|компанія|I like your company.|Мені подобається ваша компанія.|1
+salary|СЕЛері|зарплата|What is the salary range?|Який діапазон зарплати?|1
+skill|скіл|навичка|JavaScript is my main skill.|JavaScript — моя головна навичка.|1
+goal|гоул|мета|My goal is to grow.|Моя мета — розвиватися.|1
+offer|ОФер|пропозиція роботи|I got a job offer.|Я отримав пропозицію роботи.|2
+position|поЗІшн|посада|I applied for this position.|Я подався на цю посаду.|2
+apply|еПЛАЙ|подавати заявку|I want to apply for the job.|Я хочу податися на роботу.|2
+hire|ХАЙер|наймати|They hire junior developers.|Вони наймають джуніорів.|2
+remote|ріМОУТ|віддалений|I prefer remote work.|Я віддаю перевагу віддаленій роботі.|2
+portfolio|портФОУліоу|портфоліо|My portfolio is on GitHub.|Моє портфоліо на GitHub.|2
+strength|стренгс|сильна сторона|My strength is patience.|Моя сильна сторона — терплячість.|2
+weakness|УІКнес|слабка сторона|I am working on my weakness.|Я працюю над своєю слабкою стороною.|2
+probation period|проуБЕЙшн ПІріед|випробувальний термін|How long is the probation period?|Скільки триває випробувальний термін?|3
+responsibilities|ріспонсеБІлітіз|обов'язки|What are the responsibilities?|Які обов'язки?|3
+opportunity|опеТЮніті|можливість|Thank you for this opportunity.|Дякую за цю можливість.|3` }
+};
+</script>
+<script>// Складні слова для пояснень: "слово=переклад". Показуються автоматично, якщо трапляються в тексті.
+window.GLOSSARY = `declaration=оголошення;declare=оголошувати;standards mode=стандартний режим;quirks mode=режим сумісності;metadata=метадані (службова інформація);viewport=видима область екрана;encoding=кодування;charset=набір символів;font=шрифт;semantic=семантичний, зі змістом;accessibility=доступність;search engine=пошукова система;heading=заголовок;document flow=потік документа;attribute=атрибут;external=зовнішній;inline=рядковий, вбудований;specificity=специфічність, вага селектора;pseudo-class=псевдоклас;pseudo-element=псевдоелемент;padding=внутрішній відступ;margin=зовнішній відступ;border=рамка;width=ширина;height=висота;positioned=із заданою позицією;ancestor=предок (елемент вище);stacking context=контекст накладання шарів;fluid=гумовий, плавний;adaptive=адаптивний;responsive=чутливий до розміру екрана;visibility=видимість;transition=плавний перехід;relative=відносний;absolute=абсолютний;submit=надсилати форму;inheritance=успадкування;cascade=каскад;decoration=прикраса;calculate=обчислювати;axis=вісь;container=контейнер;vector=векторний;transparency=прозорість;media query=медіазапит;primitive=примітивний тип;convert=перетворювати;falsy=те, що вважається false;truthy=те, що вважається true;strict=суворий;parsing=розбір коду;reference=посилання на об'єкт у пам'яті;callback=функція зворотного виклику;iteration=перебір;hoisting=підняття оголошень;scope=область видимості;temporal dead zone=тимчасова мертва зона;expression=вираз;arrow function=стрілкова функція;closure=замикання;encapsulation=інкапсуляція;polymorphism=поліморфізм;abstraction=абстракція;context=контекст;prototype=прототип;chain=ланцюжок;module=модуль;instance=екземпляр;asynchronous=асинхронний;pending=очікування;fulfilled=виконаний успішно;rejected=відхилений;queue=черга;call stack=стек викликів;syntax=синтаксис;compile=компілювати;mutate=змінювати напряму;portal=портал;side effect=побічний ефект;dependency=залежність;cleanup=очищення;controlled=контрольований;provider=постачальник значення;development=розробка;production=робоча версія;cache=кеш;invalidate=позначати застарілим;fragment=фрагмент;reconciliation=узгодження;middleware=проміжна функція;origin=джерело (протокол, домен, порт);parameter=параметр;pagination=поділ на сторінки;environment variable=змінна середовища;resource=ресурс;route=маршрут;upload=завантаження на сервер;schema=схема;validation=перевірка даних;authentication=автентифікація;hash=хешувати;token=токен;repository=репозиторій;commit=фіксація змін;branch=гілка;merge=об'єднувати гілки;conflict=конфлікт;pull request=запит на злиття;rebase=перебазувати;revert=скасувати зміни;type safety=безпека типів;interface=інтерфейс (опис форми даних);union=об'єднання типів;generic=узагальнений тип;hydration=гідратація;bundle=зібраний файл;lazy loading=ліниве завантаження;debounce=відкладати виклик;reproduce=відтворити (помилку);priority=пріоритет;deadline=крайній термін;feedback=відгук;strength=сильна сторона;weakness=слабка сторона;improve=покращувати;maintain=підтримувати;performance=продуктивність;sanitize=очищувати від шкідливого коду;breakpoint=точка зупину;mentor=наставник;challenge=виклик, складність;expectation=очікування;commercial=комерційний;confident=впевнений`;
+</script>
+<script>// Блок питання:
+// =рівень(1-3) і літера s, якщо питання з вашої таблиці
+// далі 4 рядки: питання EN, питання UA, відповідь EN, відповідь UA
+// > корисна фраза = переклад
+// ? правильний варіант | хибний | хибний | хибний      (необов'язково: питання для тесту)
+// ! пояснення до тесту українською
+window.QDATA = window.QDATA || {};
+QDATA.html = `
+=1s
+What is <!DOCTYPE html> and why do we write it? What happens without it?
+Що таке <!DOCTYPE html> і навіщо його вказують? Що буде, якщо його не написати?
+It tells the browser that the page uses modern HTML. Without it, the browser can switch to quirks mode, and the layout may look different.
+Він повідомляє браузеру, що сторінка використовує сучасний HTML. Без нього браузер може перейти в режим сумісності, і верстка може виглядати інакше.
+> It tells the browser that… = Це повідомляє браузеру, що…
+? It turns on standards mode | It loads CSS files | It is a visible title | It connects JavaScript
+! DOCTYPE вмикає стандартний режим. Без нього браузер переходить у режим сумісності (quirks mode).
+=1s
+Why do we use meta tags and what information do they give?
+Навіщо використовують meta-теги і яку інформацію вони задають?
+Meta tags give metadata about the page. For example, I set the charset, the viewport for mobile screens, and a description for search engines.
+Meta-теги дають службову інформацію про сторінку. Наприклад, я задаю кодування, viewport для мобільних екранів і опис для пошуковиків.
+> For example, I set… = Наприклад, я задаю…
+? To give information about the page | To draw images | To write JavaScript | To create menus
+! Meta-теги описують сторінку: кодування, viewport, опис. Користувач не бачить їх на сторінці.
+=1s
+What is the difference between block and inline elements?
+Чим відрізняються блокові та рядкові елементи?
+A block element starts on a new line and takes the full width, like div or p. An inline element stays in the line and takes only the space it needs, like span or a.
+Блоковий елемент починається з нового рядка і займає всю ширину, як div чи p. Рядковий залишається в рядку і займає лише потрібне місце, як span чи a.
+> The main difference is that… = Головна різниця в тому, що…
+? Block elements start on a new line | Inline elements take the full width | span is a block element | Block elements cannot have children
+! Блокові (div, p) займають всю ширину з нового рядка, рядкові (span, a) — лише свій вміст.
+=1s
+Why do some symbols look like squares or question marks on a web page?
+Чому деякі символи відображаються квадратами або знаками питання?
+Usually the encoding is wrong, so I add meta charset="utf-8" and save the file in UTF-8. Squares can also mean that the font does not have this symbol.
+Зазвичай неправильне кодування, тому я додаю meta charset="utf-8" і зберігаю файл в UTF-8. Квадрати також можуть означати, що шрифт не має цього символу.
+> Usually the problem is… = Зазвичай проблема в…
+? Wrong encoding or a missing symbol in the font | Only a slow internet connection | Too many div elements | A missing CSS file
+! Дивні знаки — зазвичай проблема кодування, квадрати — часто відсутність символу в шрифті.
+=1s
+What is semantic HTML and why do we need it? Name some semantic tags.
+Що таке семантична верстка і навіщо вона потрібна? Назвіть семантичні теги.
+Semantic HTML uses tags that describe their meaning: header, nav, main, article, section, footer. It helps accessibility and search engines, and makes the code easier to read.
+Семантичний HTML використовує теги, що описують свій зміст: header, nav, main, article, section, footer. Це допомагає доступності, пошуковикам і читабельності коду.
+> It helps… and also… = Це допомагає…, а також…
+? Tags that describe the meaning of content | Tags only for colors | A way to make JavaScript faster | Using div for everything
+! Семантичні теги (nav, main, article) пояснюють зміст браузеру, скрінрідерам і пошуковикам.
+=1s
+What types of headings are there in HTML and why do we use them?
+Які типи заголовків існують в HTML і для чого вони?
+There are six levels, from h1 to h6. h1 is the main title, and the others build the structure. I do not choose a heading only for its size.
+Є шість рівнів, від h1 до h6. h1 — головний заголовок, інші будують структуру. Я не обираю заголовок лише за розміром.
+> It is important for… = Це важливо для…
+? Six levels, from h1 to h6 | Three levels | Only h1 | Ten levels
+! Заголовки h1–h6 задають структуру документа, а не просто розмір шрифту.
+=1s
+How can you add JavaScript to an HTML page?
+Якими способами можна підключити JavaScript до HTML-сторінки?
+I can write it inside a script tag or connect an external file with the src attribute. I prefer an external file with defer, because the code is cleaner and the browser can cache it.
+Можна написати код усередині тегу script або підключити зовнішній файл через атрибут src. Я віддаю перевагу зовнішньому файлу з defer: код чистіший і браузер може його кешувати.
+> I prefer… because… = Я віддаю перевагу…, тому що…
+? Inside a script tag or with the src attribute | Only in the head | With a link tag | With the style tag
+! JavaScript підключають тегом script: прямо в ньому або через src.
+=1s
+What is the difference between a relative and an absolute URL? When do you use each?
+Чим відрізняється відносна адреса від абсолютної?
+An absolute URL has the full address with the domain. A relative URL starts from the current page or the site root. I use relative links inside my site and absolute links for other sites.
+Абсолютна адреса містить повний шлях із доменом. Відносна відраховується від поточної сторінки або кореня сайту. Відносні я використовую всередині сайту, абсолютні — для інших сайтів.
+> I use… for… and… for… = Я використовую… для…, а… для…
+? An absolute URL includes the domain | A relative URL always starts with https | They are the same | An absolute URL works only for images
+! Абсолютна адреса повна (https://…), відносна залежить від того, де ми зараз.
+=1s
+What is the difference between a tag and an element?
+У чому різниця між тегом і елементом?
+A tag is the markup, like <p> or </p>. An element is the whole thing: the opening tag, the content, and the closing tag.
+Тег — це розмітка, наприклад <p> чи </p>. Елемент — це все разом: відкривний тег, вміст і закривний тег.
+> In other words… = Іншими словами…
+? An element includes the tags and the content | A tag includes many elements | There is no difference | An element is only the closing tag
+! Тег — це позначка в кутових дужках, елемент — тег разом із вмістом.
+=1s
+When do you use a button and when do you use a link?
+Коли використовувати button, а коли a?
+I use a link to go to another page or place. I use a button for an action, like sending a form or opening a modal. This is important for keyboard users and screen readers.
+Посилання — щоб перейти на іншу сторінку чи місце. Кнопка — для дії: надіслати форму чи відкрити вікно. Це важливо для користувачів клавіатури та скрінрідерів.
+> I use… for actions. = Я використовую… для дій.
+? A link navigates, a button does an action | A button is only for forms | A link is for actions | They are the same
+! Посилання веде кудись, кнопка щось робить.
+=1s
+Why does a button need the type attribute?
+Навіщо потрібен атрибут type у button?
+It can be submit, reset or button. Inside a form, the default is submit, so I write type="button" for buttons that should not send the form.
+Він може бути submit, reset або button. Усередині форми за замовчуванням submit, тому для кнопок, що не мають надсилати форму, я пишу type="button".
+> By default… = За замовчуванням…
+? The default type in a form is submit | The default type in a form is button | type changes only the color | Without type the button is invisible
+! У формі кнопка без type надсилає форму.
+=1s
+What is the difference between checkbox and radio inputs?
+Чим відрізняються checkbox і radio?
+With checkboxes the user can choose many options. With radio buttons the user chooses only one option in a group. Radios in one group have the same name.
+Із checkbox користувач може обрати кілька варіантів. Із radio — лише один у групі. Radio однієї групи мають однакове ім'я name.
+> The user can choose… = Користувач може обрати…
+? Radio allows only one choice in a group | Checkbox allows only one choice | Radio needs no name | They only look different
+! radio — один варіант із групи, checkbox — скільки завгодно.
+=1s
+What is the difference between content images and background images?
+Чим відрізняються контентні зображення від фонових?
+If the image is part of the content, I use img with alt text. If it is only decoration, I use background-image in CSS.
+Якщо зображення є частиною вмісту, я використовую img з alt. Якщо це лише прикраса — background-image у CSS.
+> If it is only decoration… = Якщо це лише прикраса…
+? Use img with alt for meaningful images | Always use background-image | alt is for CSS backgrounds | Decoration must use img
+! Змістовне зображення — img з alt, декоративне — CSS-фон.
+`;
+QDATA.css = `
+=3s
+What is the document flow? Can we change it?
+Що таке потік документа? Чи можна на нього впливати?
+It is the default way the browser places elements: blocks go one under another, and inline elements go in a line. We can change it with float, position absolute or fixed, flexbox or grid.
+Це стандартний спосіб розміщення елементів: блоки йдуть один під одним, рядкові — в рядок. Змінити можна через float, position absolute чи fixed, flexbox або grid.
+> We can change it with… = Це можна змінити за допомогою…
+? position: absolute removes an element from the flow | color changes the flow | The flow cannot be changed | All elements are absolute by default
+! absolute і fixed виймають елемент зі звичайного потоку.
+=1s
+How can you add CSS to an HTML page?
+Якими способами можна додати CSS до сторінки?
+There are three ways: an external file with a link tag, a style tag, and the style attribute. I usually use external files because they are reusable and easy to maintain.
+Є три способи: зовнішній файл через link, тег style та атрибут style. Зазвичай я використовую зовнішні файли, бо їх можна використати повторно й легко підтримувати.
+> There are three ways… = Є три способи…
+? A link tag, a style tag and the style attribute | Only a link tag | A script tag and a link tag | A meta tag and a style tag
+! Три способи: зовнішній файл, тег style, атрибут style.
+=1s
+What is the difference between reset.css and normalize.css?
+Чим відрізняються reset.css і normalize.css?
+reset.css removes almost all default browser styles. normalize.css keeps useful defaults and makes them the same in different browsers.
+reset.css прибирає майже всі стандартні стилі браузера. normalize.css зберігає корисні стилі й робить їх однаковими в різних браузерах.
+> Both help with… = Обидва допомагають із…
+? normalize.css keeps useful default styles | reset.css keeps all defaults | normalize.css removes all styles | They are JavaScript files
+! reset «обнуляє», normalize «вирівнює» стилі між браузерами.
+=2s
+What is the difference between margin and padding?
+У чому різниця між margin та padding?
+Padding is the space inside the element, between the content and the border. Margin is the space outside the border, between elements. The background covers the padding but not the margin.
+Padding — відступ усередині, між вмістом і рамкою. Margin — відступ зовні, між елементами. Фон покриває padding, але не margin.
+> …is inside, …is outside. = …всередині, …зовні.
+? Padding is inside the border, margin is outside | Margin is inside the border | They are the same | Padding is between pages
+! padding — всередині рамки, margin — зовні.
+=3s
+What is CSS specificity and how does it work?
+Що таке специфічність CSS-селекторів і як вона впливає на стилі?
+Specificity is the weight of a selector. An id is stronger than a class, and a class is stronger than a tag. If the weight is the same, the last rule wins.
+Специфічність — це вага селектора. id сильніший за клас, клас — за тег. Якщо вага однакова, перемагає останнє правило.
+> …is stronger than… = …сильніший за…
+? An id is stronger than a class | A tag is stronger than an id | The first rule always wins | A class is stronger than an id
+! Порядок ваги: style="" > id > клас/атрибут/псевдоклас > тег.
+=2s
+What is the difference between a pseudo-class and a pseudo-element?
+Чим відрізняється псевдоклас від псевдоелемента?
+A pseudo-class describes a state, like :hover or :first-child. A pseudo-element styles a part of an element, like ::before or ::first-line.
+Псевдоклас описує стан, наприклад :hover чи :first-child. Псевдоелемент стилізує частину елемента, наприклад ::before чи ::first-line.
+> …describes a state. = …описує стан.
+? :hover is a pseudo-class | ::before is a pseudo-class | :hover creates new content | They are the same
+! Одна двокрапка — стан, дві — частина елемента.
+=1s
+What is the box model?
+Що таке блочна модель і з чого вона складається?
+Every element is a box. It has four parts: content, padding, border and margin.
+Кожен елемент — це прямокутник із чотирьох частин: вміст, padding, border і margin.
+> It has four parts… = Вона має чотири частини…
+? content, padding, border, margin | content, color, border, font | width, height, color | header, main, footer
+! Box model: вміст → padding → border → margin.
+=1s
+What does box-sizing do?
+Яку роль відіграє box-sizing?
+By default it is content-box, so padding and border are added to the width. With border-box, they are inside the width. I usually use border-box.
+За замовчуванням content-box: padding і border додаються до ширини. З border-box вони входять у ширину. Зазвичай я використовую border-box.
+> By default… but with… = За замовчуванням…, але з…
+? border-box includes padding and border in the width | content-box includes margin | border-box removes padding | It changes only colors
+! З border-box задана ширина вже містить padding і border.
+=1s
+What types of positioning are there in CSS?
+Які типи позиціонування є в CSS?
+static is the default. relative moves the element from its normal place. absolute uses the nearest positioned parent. fixed uses the screen, and sticky sticks during scrolling.
+static — за замовчуванням. relative зсуває від звичайного місця. absolute — відносно найближчого позиціонованого предка. fixed — відносно екрана, sticky «прилипає» під час прокрутки.
+> …stays on the screen. = …залишається на екрані.
+? fixed stays in place when you scroll | static is relative to the screen | relative removes the element from the flow | sticky is the default
+! fixed тримається екрана, static — звичайний потік.
+=3s
+What is z-index and when do you use it?
+За що відповідає z-index?
+z-index controls which element is on top. It works with positioned elements and with flex or grid items. It works inside a stacking context.
+z-index визначає, який елемент зверху. Працює з позиціонованими елементами, а також із flex і grid елементами. Діє всередині контексту накладання.
+> …controls the order. = …керує порядком.
+? It sets the order of overlapping elements | It sets the zoom | It works on every static element | It changes the width
+! z-index керує порядком шарів; на звичайний static блок не діє.
+=1s
+How does position: absolute work?
+Як працює position: absolute?
+The element leaves the normal flow. It is placed relative to the nearest ancestor that is not static. If there is none, it uses the page.
+Елемент виходить із потоку. Він розміщується відносно найближчого предка з позицією, відмінною від static. Якщо такого немає — відносно сторінки.
+> It is placed relative to… = Він розміщується відносно…
+? Relative to the nearest positioned ancestor | Always relative to its parent | Relative to the previous element | Relative to the last child
+! Тому батькові часто дають position: relative.
+=3s
+What are fluid, adaptive and responsive layouts?
+Що таке гумова, адаптивна та відзивчива верстка?
+A fluid layout uses percentages and stretches. An adaptive layout has several fixed versions for some screen sizes. A responsive layout combines flexible sizes and media queries, so it fits any screen.
+Гумова верстка використовує відсотки й розтягується. Адаптивна має кілька фіксованих версій для певних екранів. Відзивчива поєднує гнучкі розміри та медіазапити й пасує будь-якому екрану.
+> It fits any screen. = Це підходить для будь-якого екрана.
+? Responsive uses flexible sizes and media queries | Adaptive never changes | Fluid uses only pixels | Responsive is only for phones
+! Responsive = гнучкість + медіазапити.
+=2s
+What is the difference between visibility: hidden and display: none?
+Чим відрізняються visibility: hidden і display: none?
+With visibility hidden, the element is invisible but keeps its space. With display none, it is removed from the layout and takes no space.
+З visibility: hidden елемент невидимий, але зберігає своє місце. З display: none його прибрано з макета, і місця він не займає.
+> …keeps its space. = …зберігає своє місце.
+? visibility: hidden keeps the space | display: none keeps the space | They work the same | display: none only makes it transparent
+! hidden — невидимий, але місце є; none — місця немає.
+=1s
+What is the transition property? Give an example.
+Що таке transition і як вона працює?
+It makes a smooth change between two states. For example, transition: background-color 0.3s makes the button color change smoothly on hover.
+Вона робить плавну зміну між двома станами. Наприклад, transition: background-color 0.3s плавно змінює колір кнопки при наведенні.
+> For example… = Наприклад…
+? It makes changes smooth | It moves the user to another page | It repeats an animation forever | It hides an element
+! transition — плавний перехід між станами.
+=3s
+What are inheritance and cascade in CSS?
+Що таке наслідування та каскадність у CSS?
+Inheritance means that children get some styles from the parent, like color and font. The cascade is the set of rules that chooses the final style: importance, specificity and order.
+Наслідування означає, що нащадки отримують деякі стилі від батька, як-от колір і шрифт. Каскад — правила вибору фінального стилю: важливість, специфічність і порядок.
+> It depends on… = Це залежить від…
+? color is inherited by children | margin is inherited by default | The cascade ignores order | Inheritance works only for ids
+! Текстові властивості наслідуються, а margin, padding, border — ні.
+=2s
+Why do img and input elements not support ::before and ::after?
+Чому img та input не підтримують ::before та ::after?
+These pseudo-elements are added inside the element. img and input cannot have content inside, so there is no place for them.
+Ці псевдоелементи додаються всередину елемента. img та input не мають вмісту всередині, тому для них немає місця.
+> There is no place for… = Немає місця для…
+? They cannot have content inside | They are too small | CSS cannot style them | They are block elements
+! Порожні та замінювані елементи не мають внутрішнього вмісту.
+=1s
+Why do we use calc()?
+Навіщо використовують функцію calc()?
+calc lets me do math with different units. For example, width: calc(100% - 80px) is useful when a sidebar has a fixed width.
+calc дозволяє рахувати з різними одиницями. Наприклад, width: calc(100% - 80px) корисно, коли бічна панель має фіксовану ширину.
+> It is useful when… = Це корисно, коли…
+? To mix different units in a calculation | To run JavaScript | To count elements | To make colors darker
+! calc() поєднує, наприклад, відсотки та пікселі.
+=1s
+What are a flex container and flex items?
+Що таке flex-контейнер і flex-елементи?
+The parent with display: flex is the container. Its direct children are flex items. The container controls their direction, alignment and spacing.
+Батько з display: flex — це контейнер. Його прямі нащадки — flex-елементи. Контейнер керує напрямком, вирівнюванням і відступами.
+> The parent controls… = Батько керує…
+? Only direct children become flex items | All descendants become flex items | The container is the child | Flex works without a parent
+! Flex-елементами стають лише прямі нащадки.
+=1s
+What are the flex axes?
+Що таке flex-осі та як вони впливають на розташування?
+There is a main axis and a cross axis. flex-direction sets the main axis. justify-content works on the main axis, and align-items works on the cross axis.
+Є головна та поперечна осі. flex-direction задає головну. justify-content працює по головній осі, align-items — по поперечній.
+> …works on the main axis. = …працює по головній осі.
+? justify-content aligns along the main axis | align-items aligns along the main axis | The main axis is always horizontal | Flex has only one axis
+! При flex-direction: column головна вісь вертикальна.
+=3s
+What is the difference between mobile first and desktop first? Which is more modern?
+Чим відрізняються mobile first і desktop first?
+In mobile first I write styles for small screens and then add min-width media queries. In desktop first I start with large screens. Mobile first is more common now, because many users use phones.
+У mobile first я пишу стилі для малих екранів і додаю медіазапити min-width. У desktop first починаю з великих. Mobile first зараз поширеніший, бо багато людей користуються телефонами.
+> Many users use… = Багато користувачів користуються…
+? Mobile first usually uses min-width queries | Mobile first ignores desktops | Desktop first uses no queries | Mobile first uses only pixels
+! Mobile first: база для телефона, далі min-width.
+=2s
+What are the advantages of SVG over PNG or JPEG?
+Які переваги SVG порівняно з PNG або JPEG?
+SVG is a vector format, so it stays sharp at any size. It is good for icons and logos, and I can style it with CSS. For photos, JPEG or WebP is better.
+SVG — векторний формат, тому чіткий у будь-якому розмірі. Добрий для іконок і логотипів, його можна стилізувати CSS. Для фото кращі JPEG чи WebP.
+> It is good for… = Він добре підходить для…
+? SVG stays sharp at any size | SVG is best for photos | SVG cannot be styled | PNG is a vector format
+! SVG — для іконок і логотипів, не для фото.
+=2s
+What is the difference between rgb, rgba and hex colors?
+Чим відрізняються rgb, rgba та hex?
+They are different ways to write a color. hex is short and popular. rgb uses three numbers, and rgba adds transparency with an alpha value.
+Це різні способи записати колір. hex короткий і популярний. rgb використовує три числа, а rgba додає прозорість через alpha.
+> …adds transparency. = …додає прозорість.
+? The "a" in rgba means transparency | hex cannot show red | rgb needs four numbers | rgba means absolute color
+! alpha — прозорість від 0 до 1.
+=2s
+What is @media and how do media queries work?
+Що таке @media і як працюють медіазапити?
+A media query applies styles only when a condition is true. For example, @media (max-width: 600px) can change three columns into one column on phones.
+Медіазапит застосовує стилі лише за виконання умови. Наприклад, @media (max-width: 600px) може перетворити три колонки на одну на телефонах.
+> …only when the condition is true. = …лише коли умова виконується.
+? It applies styles when a condition is true | It loads videos | It connects JavaScript | It saves styles to a database
+! Медіазапити — основа адаптивності.
+`;
+</script>
+<script>window.QDATA = window.QDATA || {};
+QDATA.js = `
+=1s
+What data types are there in JavaScript?
+Які типи даних є в JavaScript?
+There are primitives: string, number, bigint, boolean, undefined, null and symbol. There is also object. Arrays and functions are objects too.
+Є примітиви: string, number, bigint, boolean, undefined, null, symbol. Також є object. Масиви та функції теж об'єкти.
+> There is also… = Також є…
+? An array is an object | An array is a primitive | null is a function | JavaScript has only two types
+! 7 примітивів + object. Масив — це об'єкт.
+=1s
+What is NaN and when does it appear?
+Що таке NaN і коли він з'являється?
+NaN means "Not a Number". It appears when a math operation fails, for example Number("abc"). I check it with Number.isNaN.
+NaN означає «не число». З'являється, коли математична операція не вдається, наприклад Number("abc"). Перевіряю через Number.isNaN.
+> It appears when… = Це з'являється, коли…
+? NaN is not equal to itself | typeof NaN is "string" | NaN is the same as null | NaN means zero
+! NaN === NaN дає false, а typeof NaN — "number".
+=1s
+What is the difference between == and ===?
+У чому різниця між == та ===?
+== converts types before comparing. === compares value and type without conversion. I usually use ===.
+== перетворює типи перед порівнянням. === порівнює значення й тип без перетворення. Зазвичай я використовую ===.
+> I usually use… because it is safer. = Зазвичай я використовую…, бо це безпечніше.
+? === compares both value and type | == never converts types | === converts strings to numbers | They are the same
+! 5 == "5" → true, 5 === "5" → false.
+=1s
+What is the difference between null and undefined?
+У чому різниця між null та undefined?
+undefined means a value was not given. null means "empty on purpose", and the developer sets it.
+undefined означає, що значення не задане. null означає «порожньо навмисно», його задає розробник.
+> …on purpose. = …навмисно.
+? null is usually set on purpose | undefined is a string | null means an error | They are strictly equal
+! null == undefined → true, але null === undefined → false.
+=1s
+How do the logical operators !, && and || work?
+Як працюють логічні оператори !, && та ||?
+! reverses the boolean value. && returns the first falsy value, or the last value. || returns the first truthy value, or the last value.
+! інвертує логічне значення. && повертає перше falsy значення або останнє. || повертає перше truthy або останнє.
+> It returns the first… = Повертає перший…
+? "" || "Guest" returns "Guest" | "" && "Guest" returns "Guest" | !0 is false | || always returns a boolean
+! || зручний для значення за замовчуванням, але ?? кращий, якщо 0 чи "" допустимі.
+=2s
+What is 'use strict'?
+Що таке 'use strict'?
+It turns on strict mode. JavaScript shows errors for unsafe things, for example using a variable without declaring it. Modules and classes are strict by default.
+Вмикає суворий режим. JavaScript показує помилки для небезпечних речей, наприклад змінної без оголошення. Модулі та класи суворі за замовчуванням.
+> It helps to find mistakes. = Це допомагає знаходити помилки.
+? It gives errors for unsafe code | It encrypts the code | It turns off errors | It is needed for CSS
+! Strict mode перетворює тихі помилки на явні.
+=3s
+What is the difference between script, script async and script defer?
+У чому різниця між script, script async та script defer?
+A normal script stops HTML parsing. async loads in parallel and runs as soon as it is ready. defer loads in parallel and runs after parsing, in order.
+Звичайний script зупиняє розбір HTML. async завантажується паралельно і виконується, щойно готовий. defer завантажується паралельно і виконується після розбору, по порядку.
+> …in parallel. = …паралельно.
+? defer runs after parsing and keeps the order | async always keeps the order | A normal script never blocks parsing | defer runs before loading
+! async — порядок не гарантований, defer — гарантований.
+=1s
+Why is comparing two similar objects false?
+Чому порівняння двох однакових на вигляд об'єктів дає false?
+Objects are compared by reference, not by content. Two objects are two different places in memory.
+Об'єкти порівнюються за посиланням, а не за вмістом. Два об'єкти — це два різні місця в пам'яті.
+> …by reference, not by value. = …за посиланням, а не за значенням.
+? Objects are compared by reference | Objects cannot be compared | Keys are random | It is a browser bug
+! {a:1} === {a:1} → false, бо це два різні об'єкти.
+=1s
+How does the filter method work?
+Як працює метод filter?
+filter returns a new array with the items that pass the test. For example, numbers.filter(n => n > 10). It does not change the original array.
+filter повертає новий масив з елементами, що пройшли перевірку. Наприклад, numbers.filter(n => n > 10). Оригінал не змінюється.
+> It returns a new array. = Повертає новий масив.
+? It returns a new array | It changes the original array | It returns one item | It returns the length
+! find повертає один елемент, filter — масив.
+=1s
+What is an event listener and how do you add it?
+Що таке слухач подій і як його додати?
+It is a function that runs when an event happens. I add it with element.addEventListener("click", handleClick).
+Це функція, яка запускається, коли стається подія. Додаю її через element.addEventListener("click", handleClick).
+> …when the user clicks. = …коли користувач клікає.
+? addEventListener | addClickStyle | querySelector | setAttribute
+! addEventListener дозволяє мати кілька обробників.
+=1s
+What is the difference between var, let and const?
+У чому різниця між var, let і const?
+var has function scope. let and const have block scope. const cannot be reassigned. I use const by default and let when the value changes.
+var має функційну область видимості. let і const — блокову. const не можна переприсвоїти. За замовчуванням я беру const, а let — коли значення змінюється.
+> I use… by default. = За замовчуванням я використовую…
+? const cannot be reassigned | var has block scope | let is always global | A const object cannot be changed at all
+! Властивості const-об'єкта змінювати можна, переприсвоїти змінну — ні.
+=1s
+How can you check if a value is an array?
+Як перевірити, чи є дані масивом?
+I use Array.isArray(value). typeof is not enough, because it returns "object" for arrays.
+Я використовую Array.isArray(value). typeof недостатньо, бо для масиву повертає "object".
+> …is not enough, because… = …недостатньо, тому що…
+? Array.isArray(value) | typeof value === "array" | value.isList() | value === Array
+! typeof [] → "object".
+=1s
+What array iteration methods do you know?
+Які перебираючі методи масивів ви знаєте?
+I often use forEach, map, filter, find, some, every and reduce. For example, map creates a new array from each item.
+Я часто використовую forEach, map, filter, find, some, every та reduce. Наприклад, map створює новий масив із кожного елемента.
+> I often use… = Я часто використовую…
+? map returns a new array | forEach returns a new array | find returns all matches | some checks that all items match
+! forEach нічого не повертає, some — «хоча б один», every — «всі».
+=1s
+How can you combine arrays?
+Як об'єднати кілька масивів?
+I can use the spread operator, [...a, ...b], or the concat method. Both create a new array.
+Можна використати spread-оператор [...a, ...b] або метод concat. Обидва створюють новий масив.
+> Both create… = Обидва створюють…
+? [...a, ...b] | a + b | a && b | a.join(b)
+! a + b перетворить масиви на рядок.
+=1s
+How can you check if an array contains an item?
+Як перевірити, чи містить масив елемент?
+For simple values I use includes. For objects I use some with a condition.
+Для простих значень — includes. Для об'єктів — some з умовою.
+> For objects I use… = Для об'єктів я використовую…
+? includes | contains | has | exists
+! У масивів метод includes; has є у Set і Map.
+=2s
+Can you use for...in with arrays? What are the problems?
+Чи можна використовувати for...in для масивів?
+It is possible, but not a good idea. It goes over keys as strings and can include extra properties. I use for...of or array methods.
+Можна, але це погана ідея. Він перебирає ключі як рядки й може захопити зайві властивості. Я використовую for...of або методи масивів.
+> It is possible, but… = Це можливо, але…
+? for...in gives the keys as strings | for...in gives only values | It is the fastest way | The syntax forbids it
+! Для значень масиву — for...of.
+=3s
+What is hoisting?
+Що таке підняття (hoisting)?
+JavaScript reads declarations before it runs the code. We can call a function declaration before it is written. var is undefined, and let and const are not ready yet.
+JavaScript обробляє оголошення до виконання коду. Function declaration можна викликати раніше за її запис. var дорівнює undefined, а let і const ще недоступні.
+> …before running the code. = …до виконання коду.
+? A function declaration can be called earlier | let is undefined before its declaration | const is hoisted with its value | Hoisting moves HTML tags
+! var → undefined, let/const → помилка (TDZ).
+=2s
+What happens if you read a var variable before its declaration?
+Яке значення var до оголошення?
+It is undefined, because the declaration is hoisted but the value is not.
+Воно undefined, бо оголошення піднімається, а значення — ні.
+> The declaration is hoisted. = Оголошення піднімається.
+? undefined | ReferenceError | null | 0
+! var ініціалізується як undefined.
+=1s
+What happens if you read a let or const variable before its declaration?
+Що буде, якщо звернутися до let або const до оголошення?
+We get a ReferenceError. The variable is in the temporal dead zone until the declaration line.
+Отримаємо ReferenceError. Змінна в «тимчасовій мертвій зоні» до рядка оголошення.
+> We get an error. = Ми отримуємо помилку.
+? ReferenceError | undefined | null | An empty string
+! TDZ захищає від використання змінної зарано.
+=1s
+What is scope and what types are there?
+Що таке область видимості та які її види?
+Scope is where a variable is available. There is global, module, function and block scope.
+Область видимості — це де доступна змінна. Є глобальна, модульна, функційна та блокова.
+> …is available only inside… = …доступна лише всередині…
+? A let variable inside {} is visible only there | All variables are global | var has block scope | Scope is a CSS property
+! Блок {} обмежує let і const.
+=1s
+What is the difference between a function declaration and a function expression?
+Чим відрізняються Function Declaration та Function Expression?
+A declaration starts with the function keyword and is hoisted. An expression is a function saved in a variable, and I can use it only after that line.
+Декларація починається зі слова function і піднімається. Вираз — функція, збережена в змінній; користуватися можна лише після цього рядка.
+> …saved in a variable. = …збережена в змінній.
+? Only a declaration can be called before its line | Both are fully hoisted | An expression cannot have parameters | A declaration must be in a variable
+! Головна відмінність — у hoisting.
+=1s
+What is a callback function?
+Що таке callback-функція?
+It is a function that I pass to another function to be called later. For example, the function in setTimeout or in addEventListener.
+Це функція, яку я передаю в іншу функцію, щоб її викликали пізніше. Наприклад, функція в setTimeout чи addEventListener.
+> I pass it to… = Я передаю її в…
+? A function passed to another function | A function that makes a phone call | Only a function without a name | A function that returns CSS
+! Callback передають як аргумент.
+=2s
+What is the difference between arrow functions and regular functions?
+Чим стрілкова функція відрізняється від звичайної?
+Arrow functions are shorter and do not have their own this or arguments. They take this from the outer scope, and we cannot use them with new.
+Стрілкові функції коротші й не мають власних this та arguments. this береться із зовнішньої області, і їх не можна викликати з new.
+> They do not have their own… = Вони не мають власного…
+? Arrow functions have no own this | Arrow functions can be used with new | Regular functions have no this | Arrow functions are always asynchronous
+! this у стрілковій функції — зовнішній.
+=1s
+Do arrow functions have access to arguments? What can you use instead?
+Чи мають стрілкові функції arguments? Який аналог?
+No, they do not have their own arguments. I use rest parameters: (...args) => {}.
+Ні, власного arguments вони не мають. Я використовую rest-параметри: (...args) => {}.
+> Instead, I use… = Натомість я використовую…
+? Rest parameters (...args) | this.arguments | window.args | Nothing is possible
+! Rest-параметри дають справжній масив.
+=1s
+How do you call a function after 10 seconds?
+Як викликати функцію із затримкою 10 секунд?
+I use setTimeout(sayHello, 10000). The time is in milliseconds. I can cancel it with clearTimeout.
+Я використовую setTimeout(sayHello, 10000). Час у мілісекундах. Скасувати можна через clearTimeout.
+> The time is in milliseconds. = Час задається в мілісекундах.
+? setTimeout(fn, 10000) | setTimeout(fn, 10) | setInterval(fn) runs once | wait(fn, 10)
+! 10 с = 10000 мс.
+=3s
+What is a closure and why do we use it?
+Що таке замикання і для чого воно?
+A closure is a function that remembers variables from the place where it was created. I use it to keep private data, for example a counter.
+Замикання — це функція, яка пам'ятає змінні з місця, де її створили. Я використовую його для приватних даних, наприклад лічильника.
+> It remembers… = Вона пам'ятає…
+? A function that remembers outer variables | A way to close the browser | A function without return | A CSS selector
+! Функція «тримає» доступ до змінних навіть після завершення зовнішньої функції.
+=3s
+What are the main principles of OOP?
+Які основні принципи ООП?
+There are four: encapsulation, abstraction, inheritance and polymorphism. For example, inheritance lets one class use methods of another class.
+Їх чотири: інкапсуляція, абстракція, наслідування та поліморфізм. Наприклад, наслідування дозволяє класу використовувати методи іншого.
+> There are four principles… = Є чотири принципи…
+? Encapsulation, abstraction, inheritance, polymorphism | HTML, CSS, JavaScript, React | Create, read, update, delete | Loop, array, object, string
+! CRUD — це операції з даними, а не принципи ООП.
+=3s
+What is this and how is its value defined?
+Що таке this і як визначається його значення?
+this is the context of a function call. In a method it is the object before the dot. In a simple call in strict mode it is undefined. With new it is the new object.
+this — це контекст виклику функції. У методі це об'єкт перед крапкою. У простому виклику в strict mode — undefined. З new — новий об'єкт.
+> It depends on how the function is called. = Це залежить від способу виклику.
+? It depends on how the function is called | It is always window | It is the function name | It never changes
+! Виняток — стрілкові функції: вони беруть this ззовні.
+=2s
+How can you change this when calling a function?
+Як змінити this під час виклику функції?
+I can use call, apply or bind. call and apply run the function now, and bind returns a new function.
+Можна використати call, apply або bind. call і apply викликають одразу, bind повертає нову функцію.
+> …returns a new function. = …повертає нову функцію.
+? bind returns a new function | call only returns a new function | apply never runs the function | bind changes the HTML
+! call — аргументи списком, apply — масивом.
+=2s
+Can you change this in an arrow function?
+Чи можна змінити this у стрілкової функції?
+No. An arrow function takes this from the outer scope, so call, apply and bind do not change it.
+Ні. Стрілкова функція бере this із зовнішньої області, тому call, apply та bind його не змінюють.
+> No, because… = Ні, тому що…
+? No, even bind does not change it | Yes, with bind | Yes, with call | Yes, but only with apply
+! this у стрілки фіксований місцем створення.
+=3s
+What is a prototype of an object?
+Що таке прототип об'єкта?
+It is another object that JavaScript uses when a property is not found. This way objects can share methods.
+Це інший об'єкт, до якого JavaScript звертається, коли властивість не знайдена. Так об'єкти ділять методи.
+> Objects can share methods. = Об'єкти можуть ділити методи.
+? An object used to look up missing properties | A copy of the HTML | A test version of an app | A type of loop
+! Прототип — «запасне джерело» властивостей.
+=3s
+How does prototypal inheritance work?
+Як працює прототипне наслідування?
+If an object does not have a property, JavaScript looks in its prototype, then in the next one. This is the prototype chain, and it ends with null.
+Якщо в об'єкта немає властивості, JavaScript шукає в прототипі, потім далі. Це ланцюжок прототипів, що закінчується null.
+> …looks in the prototype. = …шукає в прототипі.
+? The search goes up the prototype chain | All methods are copied to each object | The chain never ends | It works only with arrays
+! class — зручний синтаксис поверх прототипів.
+=3s
+How do you create an object without a prototype?
+Як створити об'єкт без прототипу?
+I use Object.create(null). This object has no inherited methods like toString.
+Я використовую Object.create(null). Такий об'єкт не має успадкованих методів на кшталт toString.
+> It has no inherited methods. = Він не має успадкованих методів.
+? Object.create(null) | {} | new Object() | Object.assign({})
+! {} має прототип Object.prototype.
+=2s
+How do you check that a property is the object's own property?
+Як перевірити, що властивість власна, а не з прототипу?
+I use Object.hasOwn(obj, "name"). The older way is hasOwnProperty.
+Я використовую Object.hasOwn(obj, "name"). Старіший спосіб — hasOwnProperty.
+> The older way is… = Старіший спосіб —…
+? Object.hasOwn(obj, key) | key in obj | typeof obj.key | obj.includes(key)
+! Оператор in враховує і прототип.
+=2s
+What is modularity? How do export and import help?
+Що таке модульність і як допомагають export та import?
+We split code into separate files. With export a file shares code, and with import another file uses it. It makes the project easier to maintain.
+Ми ділимо код на окремі файли. Через export файл ділиться кодом, через import інший його використовує. Проєкт легше підтримувати.
+> It makes the project easier to maintain. = Це полегшує підтримку проєкту.
+? export shares code and import uses it | import deletes code | All code must be in one file | export works only in CSS
+! Модулі мають власну область видимості.
+=2s
+How can you make a class method live on the instance, not on the prototype?
+Як зробити, щоб метод класу був в екземплярі, а не в прототипі?
+I write it as a class field with an arrow function: handleClick = () => {}. Or I assign it in the constructor with this.
+Записую як поле класу зі стрілковою функцією: handleClick = () => {}. Або присвоюю в constructor через this.
+> I assign it in the constructor. = Я присвоюю це в конструкторі.
+? Use a class field or assign it in the constructor | Use static | Write it as a normal method | Use export
+! Звичайні методи класу потрапляють у прототип, static — у сам клас.
+=3s
+What is the difference between sessionStorage and localStorage?
+Чим відрізняються sessionStorage та localStorage?
+Both store strings in the browser. localStorage stays after closing the browser. sessionStorage is removed when the tab is closed.
+Обидва зберігають рядки в браузері. localStorage лишається після закриття браузера. sessionStorage видаляється із закриттям вкладки.
+> …stays after closing… = …лишається після закриття…
+? sessionStorage is cleared when the tab closes | localStorage is cleared on reload | Both are stored on the server | They store only numbers
+! Для об'єктів потрібен JSON.stringify.
+=2s
+What is a Promise?
+Що таке Promise?
+A Promise is an object for a result that will come later. It can succeed or fail, and I handle it with then and catch, or with await.
+Promise — об'єкт для результату, який з'явиться пізніше. Він може бути успішним або ні; обробляю через then і catch або await.
+> …will come later. = …з'явиться пізніше.
+? An object for a future result | A kind of array | A CSS animation | A synchronous loop
+! Promise описує асинхронну операцію.
+=2s
+What is the difference between Promise.all and Promise.race?
+Чим відрізняються Promise.all та Promise.race?
+Promise.all waits for all promises and fails if one fails. Promise.race gives the result of the first promise that finishes.
+Promise.all чекає всі проміси й падає, якщо впав хоч один. Promise.race повертає результат того, що завершився першим.
+> …waits for all of them. = …чекає всі.
+? all fails if one promise fails | race waits for all promises | all returns only the first result | race never fails
+! Щоб отримати всі результати попри помилки — allSettled.
+=2s
+What is async/await?
+Що таке async/await?
+It is a clear way to work with promises. An async function returns a promise, and await waits for the result. The code is easy to read.
+Це зручний спосіб працювати з промісами. async-функція повертає проміс, await чекає результат. Код легко читати.
+> It makes the code easier to read. = Це робить код читабельнішим.
+? An async function returns a promise | await blocks the whole browser | async works without promises | await is only for CSS
+! await призупиняє лише свою функцію.
+=1s
+How do you handle errors with async/await?
+Як обробляти помилки з async/await?
+I use try and catch. I also show a clear message to the user, and in finally I can hide the loader.
+Я використовую try і catch. Також показую зрозуміле повідомлення користувачу, а у finally можу сховати індикатор завантаження.
+> I use try and catch. = Я використовую try та catch.
+? try...catch | Only if...else | for...of | switch
+! fetch не кидає помилку на 404 — перевіряйте response.ok.
+=1s
+What is the event loop?
+Що таке event loop і яка його роль?
+JavaScript runs one task at a time. The event loop takes tasks from queues when the call stack is empty. Promise callbacks run before setTimeout callbacks.
+JavaScript виконує одну задачу за раз. Event loop бере задачі з черг, коли стек викликів порожній. Колбеки промісів виконуються раніше за setTimeout.
+> …one task at a time. = …одну задачу за раз.
+? Promise callbacks run before setTimeout callbacks | setTimeout(fn, 0) runs immediately | JavaScript runs all tasks at once | The loop works only in CSS
+! Мікрозадачі (проміси) мають пріоритет.
+=3s
+What states can a Promise have?
+Які стани має проміс?
+There are three: pending, fulfilled and rejected. After it is fulfilled or rejected, the state cannot change.
+Три: pending (очікує), fulfilled (виконаний), rejected (відхилений). Після виконання чи відхилення стан не змінюється.
+> The state cannot change. = Стан не може змінитися.
+? pending, fulfilled, rejected | start, stop, pause | true, false, null | open, closed, broken
+! Fulfilled і rejected разом називають settled.
+=1s
+What HTTP methods do you know?
+Які HTTP-методи ви знаєте?
+The main ones are GET to read, POST to create, PUT to replace, PATCH to update a part, and DELETE to remove.
+Основні: GET — читати, POST — створювати, PUT — замінювати, PATCH — оновлювати частину, DELETE — видаляти.
+> The main ones are… = Основні з них…
+? PATCH updates a part of a resource | GET deletes data | POST only reads data | DELETE creates data
+! PUT замінює повністю, PATCH — частково.
+`;
+</script>
+<script>window.QDATA = window.QDATA || {};
+QDATA.react = `
+=1s
+What is JSX and how does it become JavaScript?
+Що таке JSX і як він стає JavaScript?
+JSX is a syntax that looks like HTML inside JavaScript. A tool like Babel compiles it into function calls that create React elements.
+JSX — синтаксис, схожий на HTML, усередині JavaScript. Інструмент на кшталт Babel компілює його у виклики функцій, що створюють React-елементи.
+> It looks like… but it is… = Схоже на…, але це…
+? It is compiled into function calls | The browser reads JSX directly | It is a CSS language | It is a database
+! Браузер не розуміє JSX без компіляції.
+=1s
+What is the difference between state and props?
+В чому різниця між state і props?
+Props come from the parent, and the component only reads them. State is data inside the component, and when it changes, React renders again.
+Props приходять від батька, компонент їх лише читає. State — дані всередині компонента; коли вони змінюються, React рендерить знову.
+> Props are read-only. = Props лише для читання.
+? Props are read-only for the child | State comes only from the server | A child can change props directly | A state change never re-renders
+! Стан змінюють через функцію-setter.
+=1s
+Why do we need keys?
+Для чого потрібен key?
+A key helps React know which list item was changed, added or removed. I use a stable id, not the index, if the list can change.
+key допомагає React зрозуміти, який елемент списку змінився, доданий чи видалений. Я беру стабільний id, а не індекс, якщо список може змінюватися.
+> …a stable and unique id. = …стабільний унікальний id.
+? To identify list items | To style elements | To encrypt data | To create routes
+! Індекс як key викликає помилки при сортуванні чи видаленні.
+=1s
+What does "lifting state up" mean?
+Як працює підняття стану?
+If two components need the same data, I move the state to their common parent. Then I pass the value and a function through props.
+Якщо двом компонентам потрібні ті самі дані, переношу стан у спільного батька. Далі передаю значення й функцію через props.
+> …to their common parent. = …у спільного батька.
+? Move the state to the common parent | Copy the state to each child | Save the state in CSS | Move the state to the deepest child
+! Одне джерело правди — у спільного батька.
+=2s
+What are portals?
+Що таке портали?
+createPortal renders a component into another place in the DOM, for example document.body. It is useful for modals and tooltips. Events still go to the React parent.
+createPortal рендерить компонент в інше місце DOM, наприклад document.body. Корисно для модальних вікон і підказок. Події все одно спливають до React-батька.
+> It is useful for modals. = Це корисно для модальних вікон.
+? To render into another DOM node | To create a new server | To replace routing | To store data
+! Портал допомагає уникнути проблем з overflow і z-index.
+=1s
+What are refs and when do you use them?
+Що таке рефи і коли їх використовувати?
+A ref keeps a value between renders without causing a new render. I use it to access a DOM element, for example to focus an input.
+Реф зберігає значення між рендерами, не викликаючи новий рендер. Використовую для доступу до DOM, наприклад щоб сфокусувати поле.
+> For example, to focus an input. = Наприклад, щоб сфокусувати поле.
+? Changing a ref does not re-render | Changing a ref always re-renders | Refs replace props | Refs work only on the server
+! useRef повертає об'єкт { current }.
+=2s
+What is context? Can a project have several contexts?
+Що таке контекст? Чи може їх бути кілька?
+Context passes data to deep components without props at each level. Yes, I can have several, for example one for the theme and one for the user.
+Контекст передає дані глибоким компонентам без props на кожному рівні. Так, їх може бути кілька, наприклад для теми й для користувача.
+> Yes, for example… = Так, наприклад…
+? A project can have many contexts | Only one context is allowed | Context replaces all state | Context is a CSS file
+! Окремі контексти для окремих задач зменшують зайві рендери.
+=2s
+What do hooks give us? What hooks do you know?
+Які можливості дають хуки? Які ви знаєте?
+Hooks let function components use state and other React features. I know useState, useEffect, useRef, useContext, useMemo and useCallback.
+Хуки дають функційним компонентам стан та інші можливості React. Я знаю useState, useEffect, useRef, useContext, useMemo, useCallback.
+> I know and use… = Я знаю та використовую…
+? They add state to function components | They replace HTML | They work only in classes | They are database queries
+! Власні хуки допомагають повторно використовувати логіку.
+=2s
+What are the main rules of hooks?
+Які основні правила хуків?
+Call hooks only at the top level, not in loops or conditions. Call them only in React components or custom hooks.
+Викликайте хуки лише на верхньому рівні, не в циклах чи умовах. Тільки в React-компонентах або власних хуках.
+> …only at the top level. = …лише на верхньому рівні.
+? Do not call hooks inside conditions | Call hooks inside loops | Use hooks in any function | Hooks must be global
+! React спирається на однаковий порядок викликів.
+=1s
+Why do we use useEffect and how do we avoid extra calls?
+Для чого useEffect і як уникнути зайвих викликів?
+I use it to sync with something outside React, like an API or a timer. I write the correct dependency array and return a cleanup function when needed.
+Використовую для синхронізації з чимось поза React: API, таймером. Правильно вказую масив залежностей і за потреби повертаю функцію очищення.
+> …to sync with an external system. = …щоб синхронізуватися із зовнішньою системою.
+? An empty array runs the effect after mount | Without an array it runs only once | Effects replace state | Cleanup is for CSS
+! Без масиву ефект запускається після кожного рендера.
+=2s
+When does a component update?
+За яких умов компонент оновлюється?
+It renders again when its state changes, its parent renders, or a context that it uses changes.
+Він рендериться знову, коли змінюється його стан, рендериться батько або змінюється контекст, який він використовує.
+> It re-renders when… = Він оновлюється, коли…
+? When its state or its context changes | When any variable changes | Only on page reload | Only when CSS changes
+! Зміна звичайної змінної рендер не викликає.
+=1s
+How does one-way data flow work?
+Як працює однонаправлений потік даних?
+Data goes from parent to child through props. A child sends changes back by calling a function from the parent.
+Дані йдуть від батька до дитини через props. Дитина повідомляє про зміни, викликаючи функцію від батька.
+> Data flows down. = Дані течуть униз.
+? Data goes down and events go up | Data goes from child to parent through props | Data moves in all directions | Only global variables are used
+! Це робить застосунок передбачуваним.
+=2s
+Explain controlled components.
+Поясніть патерн контрольованих елементів.
+In a controlled input, React state holds the value. I set the value from state and update the state in onChange.
+У контрольованому полі значення зберігає стан React. Задаю value зі стану й оновлюю стан в onChange.
+> React controls the value. = React керує значенням.
+? value and onChange are linked to state | Only the DOM keeps the value | It uses no events | It is only for images
+! Неконтрольоване поле читають через ref.
+=3s
+How does the Context API work and when do you use it?
+Як працює Context API і коли його використовувати?
+I create a context, wrap components in a provider and read the value with useContext. I use it for global things like theme or user, not for all data.
+Створюю контекст, обгортаю компоненти провайдером і читаю значення через useContext. Використовую для глобальних речей: тема чи користувач, а не для всіх даних.
+> …to avoid prop drilling. = …щоб не прокидати props крізь рівні.
+? To avoid passing props through many levels | To style components | To replace the server | To make lists faster
+! Кожна зміна значення оновлює всіх споживачів.
+=2s
+How does React.StrictMode work?
+Як працює React.StrictMode?
+It helps find problems in development. It runs some functions and effects twice to show unsafe code. It does not change production.
+Допомагає знаходити проблеми під час розробки. Деякі функції та ефекти запускає двічі, щоб показати небезпечний код. На продакшн не впливає.
+> Only in development. = Лише під час розробки.
+? It adds checks only in development | It makes production slower | It encrypts code | It turns off hooks
+! Подвійний запуск — навмисна перевірка.
+=3s
+Why do we use TanStack Query?
+Для чого використовують TanStack Query?
+It manages server data. It gives caching, loading and error states, refetching and cache updates, so I write less code with useEffect.
+Вона керує даними з сервера: кешування, стани завантаження та помилки, повторні запити й оновлення кешу. Тому менше коду з useEffect.
+> It helps me write less code. = Допомагає писати менше коду.
+? It manages and caches server data | It styles components | It is a database | It replaces React
+! Це інструмент для серверного стану.
+=2s
+What is the difference between useQuery and useMutation?
+Чим відрізняються useQuery і useMutation?
+useQuery reads data and caches it. useMutation changes data, for example creates or deletes. After a mutation I often invalidate the query.
+useQuery читає дані та кешує. useMutation змінює дані: створює чи видаляє. Після мутації я часто інвалідовую запит.
+> …to read and… to change. = …щоб читати, а…, щоб змінювати.
+? useQuery reads and useMutation changes data | useMutation only reads | useQuery deletes data | They are the same
+! Інвалідація змушує отримати свіжі дані.
+=2s
+How does memoization with useMemo work?
+Як працює мемоізація через useMemo?
+useMemo saves the result of a calculation. React calculates it again only when dependencies change. I use it for heavy work, not everywhere.
+useMemo запам'ятовує результат обчислення. React рахує знову лише при зміні залежностей. Використовую для важких обчислень, не всюди.
+> …only when dependencies change. = …лише коли змінюються залежності.
+? It caches a value until dependencies change | It caches data on the server forever | It runs only after a click | It changes the state
+! useCallback — те саме для функції.
+=1s
+What are fragments and why do we need them?
+Що таке фрагменти і для чого вони?
+A fragment groups several elements without an extra DOM node. I write <>...</> or React.Fragment when I need a key.
+Фрагмент групує кілька елементів без зайвого вузла DOM. Пишу <>...</> або React.Fragment, якщо потрібен key.
+> …without an extra element. = …без зайвого елемента.
+? To group elements without a DOM wrapper | To split files | To fetch data | To create animations
+! Короткий синтаксис <> не приймає key.
+=3s
+How do you handle async code and side effects in React?
+Як обробляти асинхронність і побічні ефекти в React?
+I handle user actions in event handlers. For data loading I use useEffect or a library like TanStack Query. I show loading and error states and cancel old requests.
+Дії користувача обробляю в обробниках подій. Для завантаження даних — useEffect або бібліотеку на кшталт TanStack Query. Показую стани завантаження й помилки та скасовую старі запити.
+> I also handle errors. = Я також обробляю помилки.
+? Use handlers or effects and cancel old requests | Call fetch during render without control | Use CSS for async code | Ignore errors
+! AbortController у cleanup захищає від застарілих відповідей.
+=3s
+How does rendering work? What are the Virtual DOM, diffing and reconciliation?
+Як працює рендеринг? Що таке Virtual DOM, diffing та reconciliation?
+When state changes, React creates a new tree of elements. It compares it with the old one. This is reconciliation. Then React updates only the changed parts of the real DOM.
+Коли змінюється стан, React створює нове дерево елементів і порівнює зі старим — це узгодження. Потім оновлює в реальному DOM лише змінене.
+> Only the changed parts. = Лише змінені частини.
+? React updates only the changed DOM parts | React reloads the whole page | The Virtual DOM is a browser API | Diffing compares CSS files
+! Render — обчислення, commit — зміни в DOM.
+=1s
+What ways can components share data?
+Як передавати дані між компонентами?
+From parent to child with props, from child to parent with callback functions. For deep trees I use context or a state manager.
+Від батька до дитини — props, від дитини до батька — callback-функції. Для глибоких дерев — context або менеджер стану.
+> It depends on the structure. = Це залежить від структури.
+? A child can use a callback to send data up | A child changes props to send data up | Only through localStorage | Components cannot share data
+! Обирайте найпростіший спосіб, що вирішує задачу.
+`;
+</script>
+<script>window.QDATA = window.QDATA || {};
+QDATA.node = `
+=1s
+What is Node.js and why do we use it?
+Що таке Node.js і для чого його використовують?
+Node.js runs JavaScript outside the browser. We use it for servers, APIs and developer tools.
+Node.js запускає JavaScript поза браузером. Його використовують для серверів, API та інструментів розробника.
+> We use it for… = Ми використовуємо це для…
+=2s
+What is middleware and how do you create it?
+Що таке middleware і як її створити?
+It is a function that runs between the request and the response. It gets req, res and next. I add it with app.use and call next to continue.
+Це функція між запитом і відповіддю. Отримує req, res, next. Додаю через app.use і викликаю next, щоб продовжити.
+> It runs between… and… = Виконується між… та…
+=1s
+What is Mongoose and how does it help with MongoDB?
+Що таке Mongoose і чим допомагає?
+Mongoose is a library for MongoDB. It gives schemas, models, validation and simple query methods.
+Mongoose — бібліотека для MongoDB. Дає схеми, моделі, перевірку даних і зручні методи запитів.
+> It gives us… = Вона дає нам…
+=1s
+What is CORS and how do you set it up in Express?
+Що таке CORS і як налаштувати в Express?
+CORS is a browser rule for requests to another origin. In Express I use the cors package and allow only the frontend address.
+CORS — правило браузера для запитів на інше джерело. В Express використовую пакет cors і дозволяю лише адресу фронтенду.
+> I allow only… = Я дозволяю лише…
+=2s
+How do route parameters and query parameters work in Express?
+Як працюють параметри маршруту та запиту в Express?
+A route parameter is part of the path, like /users/:id, and I read it from req.params. A query parameter comes after "?", and I read it from req.query.
+Параметр маршруту — частина шляху, як /users/:id, читаю з req.params. Query-параметр іде після «?», читаю з req.query.
+> I read it from… = Я читаю це з…
+=3s
+How do you add pagination to MongoDB queries?
+Як реалізувати пагінацію в MongoDB?
+I get page and limit from the query and use skip((page - 1) * limit).limit(limit). For very big data, a cursor by id is faster.
+Беру page і limit із запиту та використовую skip((page - 1) * limit).limit(limit). Для дуже великих даних швидший курсор за id.
+> For big data, … is better. = Для великих даних краще…
+=3s
+How do you save and read cookies in Express?
+Як зберігати й читати cookies в Express?
+I set a cookie with res.cookie and read it from req.cookies with the cookie-parser middleware. For tokens I use httpOnly and secure.
+Встановлюю через res.cookie, читаю з req.cookies завдяки cookie-parser. Для токенів використовую httpOnly та secure.
+> For security, I use… = Для безпеки я використовую…
+=2s
+How do you use environment variables in Node.js?
+Як використовувати змінні середовища в Node.js?
+I read them from process.env. In development I keep them in a .env file, and I never push secrets to Git.
+Читаю з process.env. Під час розробки зберігаю у файлі .env і ніколи не відправляю секрети в Git.
+> I never push secrets to Git. = Я ніколи не відправляю секрети в Git.
+=1s
+What is a REST API and how do you build it in Express?
+Що таке REST API і як зробити його в Express?
+A REST API works with resources through URLs and HTTP methods. In Express I create routes like app.get and app.post and return JSON.
+REST API працює з ресурсами через URL та HTTP-методи. В Express створюю маршрути app.get, app.post і повертаю JSON.
+> It returns data as JSON. = Повертає дані у JSON.
+=1s
+How do you create a route that returns a list?
+Як створити маршрут для отримання списку?
+I write app.get("/products", handler). In the handler I get data from the database and send it with res.json.
+Пишу app.get("/products", handler). В обробнику отримую дані з бази й надсилаю через res.json.
+> First I get the data, then I send it. = Спершу отримую дані, потім надсилаю.
+=2s
+How does routing work in Express and how do you split routers?
+Як працює маршрутизація і як розбити роутери на модулі?
+Express matches the method and the path. I create express.Router() in separate files and connect them with app.use("/users", usersRouter).
+Express зіставляє метод і шлях. Створюю express.Router() в окремих файлах і підключаю через app.use("/users", usersRouter).
+> I keep routes in separate files. = Я тримаю маршрути в окремих файлах.
+=2s
+How do you handle query and route parameters safely?
+Як обробляти параметри запиту й маршруту?
+I read req.params and req.query, but the values come as text. So I convert and check them, and return status 400 for wrong data.
+Читаю req.params і req.query, але значення приходять як текст. Тому перетворюю й перевіряю їх, а для хибних даних повертаю статус 400.
+> I always validate input. = Я завжди перевіряю вхідні дані.
+=3s
+How do you handle file uploads in Express?
+Як обробляти завантаження файлів в Express?
+I usually use multer for multipart/form-data. I limit the file size and type, and often save files to cloud storage.
+Зазвичай використовую multer для multipart/form-data. Обмежую розмір і тип файлу та часто зберігаю в хмарному сховищі.
+> I limit the size and type. = Я обмежую розмір і тип.
+=2s
+How do you handle errors in one place in Express?
+Як централізовано обробляти помилки?
+I add an error middleware with four arguments (err, req, res, next) after all routes. Express 5 also passes errors from async handlers to it.
+Додаю middleware помилок із чотирма аргументами (err, req, res, next) після всіх маршрутів. Express 5 також передає туди помилки async-обробників.
+> …after all the routes. = …після всіх маршрутів.
+=1s
+How do you create a schema and a model in Mongoose?
+Як створити схему та модель у Mongoose?
+I describe fields with new mongoose.Schema and then call mongoose.model("User", userSchema).
+Описую поля через new mongoose.Schema, потім викликаю mongoose.model("User", userSchema).
+> First the schema, then the model. = Спершу схема, потім модель.
+=3s
+How does validation work in Mongoose and where should you do it?
+Як працює валідація в Mongoose і де її виконувати?
+I set rules in the schema, like required or minlength. I also check the request before the database. For updates I turn on runValidators.
+Задаю правила в схемі, як required чи minlength. Також перевіряю запит до бази. Для оновлень вмикаю runValidators.
+> We should validate on the server. = Перевіряти треба на сервері.
+=3s
+How do you add user authentication to a REST API?
+Як реалізувати автентифікацію в REST API?
+I hash passwords with bcrypt. After login the server creates a session or a JWT, and I keep it in an httpOnly cookie.
+Хешую паролі через bcrypt. Після входу сервер створює сесію або JWT, зберігаю в httpOnly cookie.
+> Passwords must be hashed. = Паролі треба хешувати.
+=2s
+How do you protect routes in Express?
+Як захистити маршрути для авторизованих?
+I write an auth middleware. It checks the token or session and returns 401 if it is not valid. Then I add it to private routes.
+Пишу auth middleware. Вона перевіряє токен чи сесію і повертає 401, якщо вони недійсні. Додаю її до приватних маршрутів.
+> If not, it returns 401. = Якщо ні, повертає 401.
+`;
+QDATA.next = `
+=1
+What is Next.js and why do we use it?
+Що таке Next.js і навіщо він?
+Next.js is a framework for React. It gives routing, server rendering and optimization, so pages can load faster and work better for SEO.
+Next.js — фреймворк для React. Дає маршрутизацію, серверний рендеринг та оптимізацію, тож сторінки швидші й кращі для SEO.
+> It helps with SEO. = Це допомагає з SEO.
+=1
+How does routing work in the App Router?
+Як працює маршрутизація в App Router?
+Folders in the app directory make routes. A page.tsx file makes the route public, and layout.tsx keeps shared parts.
+Папки в app утворюють маршрути. Файл page.tsx робить маршрут доступним, layout.tsx тримає спільні частини.
+> Folders become routes. = Папки стають маршрутами.
+=2
+What is the difference between Server and Client Components?
+Чим відрізняються Server і Client Components?
+Server Components are the default. They run on the server and send less JavaScript. I add "use client" when I need state, effects or events.
+Server Components — за замовчуванням: виконуються на сервері й надсилають менше JavaScript. "use client" додаю, коли потрібні стан, ефекти чи події.
+> I use "use client" when… = Я використовую "use client", коли…
+=2
+What is the difference between SSR, SSG and CSR?
+Чим відрізняються SSR, SSG та CSR?
+SSR creates HTML for each request. SSG creates HTML at build time. CSR builds the page in the browser.
+SSR створює HTML на кожен запит. SSG — під час збірки. CSR будує сторінку в браузері.
+> It depends on the page. = Залежить від сторінки.
+=1
+What do next/link and next/image do?
+Що роблять next/link та next/image?
+Link moves between pages without a full reload. Image optimizes pictures and helps to avoid layout jumps.
+Link переходить між сторінками без повного перезавантаження. Image оптимізує зображення й зменшує «стрибки» макета.
+> …without a full reload. = …без повного перезавантаження.
+=3
+What is hydration?
+Що таке гідратація?
+The server sends ready HTML. Then React connects event handlers in the browser. This step is called hydration.
+Сервер надсилає готовий HTML. Потім React у браузері підключає обробники подій. Це гідратація.
+> This step is called… = Цей крок називається…
+=2
+How do you fetch data in the App Router?
+Як отримувати дані в App Router?
+I can use async Server Components and call fetch or the database there. A loading.tsx file shows a loading state.
+Можна зробити Server Component асинхронним і викликати там fetch або базу. Файл loading.tsx показує стан завантаження.
+> I fetch data on the server. = Я отримую дані на сервері.
+`;
+</script>
+<script>window.QDATA = window.QDATA || {};
+QDATA.general = `
+=1
+Tell me about yourself.
+Розкажіть про себе.
+My name is [Name]. I am a junior frontend developer. I know HTML, CSS, JavaScript and React. I have built some learning projects, and now I am looking for my first job in a team.
+Мене звати [Ім'я]. Я frontend-розробник рівня junior. Знаю HTML, CSS, JavaScript і React. Зробив кілька навчальних проєктів і зараз шукаю першу роботу в команді.
+> I am looking for my first job. = Я шукаю свою першу роботу.
+? Say who you are, your skills, projects and goal | Tell your whole life story | Say only your name | Talk about salary first
+! Коротко: хто ви, що вмієте, що зробили, чого хочете. Близько хвилини.
+=1
+What experience do you have?
+Який у вас досвід?
+I do not have commercial experience yet. But I have my own projects, for example a to-do app with React. I learned how to work with state, forms and an API.
+У мене поки немає комерційного досвіду. Але є власні проєкти, наприклад список справ на React. Я навчився працювати зі станом, формами й API.
+> I do not have… yet, but… = У мене поки немає…, але…
+? Be honest and describe your projects | Invent a job at a big company | Say "nothing" and stop | Change the topic
+! Чесність + конкретні проєкти — найкраща відповідь.
+=1
+What are your strengths?
+Які ваші сильні сторони?
+I learn fast and I am patient. When I have a problem, I search, try solutions and ask for help if needed.
+Я швидко вчуся й терплячий. Коли є проблема, шукаю, пробую рішення й за потреби прошу допомоги.
+> My main strength is… = Моя головна сильна сторона —…
+? Name a strength and give an example | Say you are perfect | List twenty words without examples | Say you have none
+! Сильна сторона з прикладом переконує.
+=2
+What is your weakness?
+Яка ваша слабка сторона?
+My spoken English is not strong yet. I practice every day with IT vocabulary and interview questions, and I see progress.
+Моя розмовна англійська поки не сильна. Я щодня тренуюся на IT-лексиці й питаннях співбесід і бачу прогрес.
+> I am working on it. = Я над цим працюю.
+? Name a real weakness and how you work on it | Say you have no weaknesses | Say you hate learning | Blame your old team
+! Важливо показати, що ви працюєте над слабкою стороною.
+=1
+Why do you want to be a frontend developer?
+Чому ви хочете бути frontend-розробником?
+I like to create things that people can see and use. I enjoy the moment when my code becomes a working page.
+Мені подобається створювати те, що люди бачать і використовують. Я люблю момент, коли код стає робочою сторінкою.
+> I enjoy… = Мені подобається…
+? Explain your interest with a real reason | Say it is the easiest job | Say you do not know | Talk only about money
+! Справжня особиста причина звучить найкраще.
+=2
+How do you learn new things?
+Як ви вивчаєте нове?
+I read the official documentation, watch short tutorials and then build a small example. Practice helps me remember.
+Читаю офіційну документацію, дивлюся короткі уроки, а потім роблю маленький приклад. Практика допомагає запам'ятати.
+> Then I build a small example. = Потім роблю маленький приклад.
+? Read the documentation and practice | Only read headlines | Stop learning after a course | Copy code without reading it
+! Покажіть конкретний процес навчання.
+=2
+Tell me about a project you are proud of.
+Розкажіть про проєкт, яким пишаєтеся.
+I made a weather app with React. It gets data from an API and shows a forecast. The hardest part was error handling, and I learned a lot from it.
+Я зробив погодний застосунок на React. Він отримує дані з API й показує прогноз. Найскладнішою була обробка помилок, і я багато чого навчився.
+> The hardest part was… = Найскладнішим було…
+? Describe the goal, your part, a problem and the result | Say only the project title | Show code without words | Say all your projects were bad
+! Схема: мета → ваша роль → складність → результат.
+=3
+Describe a difficult problem and how you solved it.
+Опишіть складну проблему та як ви її вирішили.
+My list did not update after I added an item. I checked the state and saw that I mutated the array. I created a new array, and it worked.
+Мій список не оновлювався після додавання елемента. Я перевірив стан і побачив, що змінював масив напряму. Створив новий масив — і запрацювало.
+> I found that the reason was… = Я з'ясував, що причина була в…
+? Describe the problem, your steps and the solution | Say you never have problems | Say someone else did it | Only complain
+! Структура STAR: ситуація, задача, дії, результат.
+`;
+QDATA.git = `
+=1
+What is the difference between Git and GitHub?
+Чим відрізняються Git і GitHub?
+Git is a version control system on my computer. GitHub is a website that stores Git repositories and helps teams work together.
+Git — система контролю версій на комп'ютері. GitHub — сайт, що зберігає репозиторії та допомагає командній роботі.
+> …helps teams work together. = …допомагає командам співпрацювати.
+? Git is a tool and GitHub is a hosting service | They are the same program | GitHub does not use Git | Git is only a website
+! Git працює локально, GitHub — онлайн-сервіс.
+=1
+What is a commit?
+Що таке commit?
+A commit is a saved snapshot of changes with a message. I try to make small commits with clear messages.
+Commit — збережений знімок змін із повідомленням. Стараюся робити малі коміти зі зрозумілими повідомленнями.
+> …a clear commit message. = …зрозуміле повідомлення коміту.
+? A saved snapshot with a message | A deleted file | A type of branch | An error report
+! git add готує зміни, git commit зберігає.
+=1
+What is a branch and why do we use it?
+Що таке гілка і навіщо вона?
+A branch is a separate line of work. I create a branch for each feature, so the main branch stays stable.
+Гілка — окрема лінія роботи. Для кожної функції створюю гілку, щоб основна лишалася стабільною.
+> …so the main branch stays stable. = …щоб основна гілка лишалася стабільною.
+? To work separately from the main branch | To delete history | To speed up the internet | To store passwords
+! Гілки ізолюють роботу над функціями.
+=1
+What is the difference between git pull and git fetch?
+Чим відрізняються git pull і git fetch?
+fetch downloads new changes but does not add them to my branch. pull downloads them and then merges or rebases.
+fetch завантажує зміни, але не додає їх у гілку. pull завантажує й одразу об'єднує або перебазовує.
+> …but does not change my files. = …але не змінює мої файли.
+? pull is fetch plus merge or rebase | fetch sends your changes | pull deletes the branch | They are identical
+! fetch безпечний: лише оновлює інформацію.
+=2
+What is a pull request?
+Що таке pull request?
+It is a request to merge my branch. The team can review the code and leave comments before the merge.
+Це запит на злиття моєї гілки. Команда перевіряє код і коментує перед злиттям.
+> Please review my pull request. = Перегляньте, будь ласка, мій pull request.
+? A request to review and merge changes | A command to download Git | A request for a higher salary | A way to delete a repository
+! PR — місце для code review.
+=2
+How do you solve a merge conflict?
+Як вирішити конфлікт злиття?
+I open the file, read both versions and choose the correct code. If I am not sure, I talk with the author. Then I test and commit.
+Відкриваю файл, читаю обидві версії й обираю правильний код. Якщо не впевнений, говорю з автором. Потім тестую й комічу.
+> If I am not sure, I ask. = Якщо не впевнений, я питаю.
+? Read both versions, fix, test and commit | Delete the repository | Always keep only your code | Leave the conflict markers
+! Маркери <<<<<<< та >>>>>>> треба прибрати після вибору коду.
+=3
+What is the difference between merge and rebase?
+Чим відрізняються merge та rebase?
+merge joins two histories and can create a merge commit. rebase moves my commits on top of another branch. I do not rebase shared branches.
+merge поєднує дві історії та може створити merge-коміт. rebase переносить мої коміти поверх іншої гілки. Спільні гілки не перебазовую.
+> I do not rebase shared branches. = Я не перебазовую спільні гілки.
+? rebase rewrites the commit history | merge deletes commits | They give the same history | rebase is only for images
+! Переписування спільної історії ламає роботу колегам.
+=3
+What is the difference between revert and reset?
+Чим відрізняються revert і reset?
+revert creates a new commit that cancels changes. reset moves the branch back. For shared history, revert is safer.
+revert створює новий коміт, що скасовує зміни. reset пересуває гілку назад. Для спільної історії безпечніший revert.
+> …is safer. = …безпечніше.
+? revert adds a new commit | reset adds a new commit | revert deletes the repository | reset is the safest for shared history
+! reset --hard може знищити незбережену роботу.
+`;
+QDATA.ts = `
+=1
+What is TypeScript?
+Що таке TypeScript?
+TypeScript is JavaScript with types. It finds many mistakes before the code runs. It compiles to normal JavaScript.
+TypeScript — це JavaScript із типами. Знаходить багато помилок до запуску. Компілюється у звичайний JavaScript.
+> …before the code runs. = …до запуску коду.
+=1
+What is the difference between interface and type?
+Чим відрізняються interface і type?
+Both can describe an object. An interface can be extended and merged. A type can also describe unions.
+Обидва описують об'єкт. interface можна розширювати й об'єднувати оголошення. type описує також union.
+> Both can be used for… = Обидва можна використати для…
+=1
+What is a union type?
+Що таке union-тип?
+It means a value can be one of several types, for example string | number.
+Значення може бути одним із кількох типів, наприклад string | number.
+> …one of several types. = …одним із кількох типів.
+=2
+What is the difference between any and unknown?
+Чим відрізняються any та unknown?
+any turns off type checks. unknown is safer, because I must check the type before using it.
+any вимикає перевірку типів. unknown безпечніший: треба перевірити тип перед використанням.
+> I try to avoid any. = Я намагаюся уникати any.
+=3
+What are generics?
+Що таке generics?
+Generics let me write reusable code that works with different types and keeps type safety. For example, Array<string>.
+Generics дозволяють писати універсальний код для різних типів зі збереженням безпеки типів. Наприклад, Array<string>.
+> It keeps type safety. = Це зберігає безпеку типів.
+=2
+How do you type props in React?
+Як типізувати props у React?
+I create a type or an interface for the props and use it in the function parameters.
+Створюю type або interface для props і вказую в параметрах функції.
+> I define a type for the props. = Я описую тип для props.
+=2
+What are optional properties?
+Що таке необов'язкові властивості?
+I add "?" after the name, for example age?: number. The property can be missing, so I check it before using it.
+Додаю «?» після назви, наприклад age?: number. Властивості може не бути, тому перевіряю перед використанням.
+> It can be missing. = Його може не бути.
+`;
+QDATA.web = `
+=1
+What happens when you type a URL and press Enter?
+Що відбувається, коли ви вводите URL і тиснете Enter?
+The browser finds the server address with DNS, connects to it and sends an HTTP request. The server sends a response. Then the browser builds the page from HTML, CSS and JavaScript.
+Браузер знаходить адресу сервера через DNS, з'єднується й надсилає HTTP-запит. Сервер відповідає. Потім браузер будує сторінку з HTML, CSS і JavaScript.
+> First…, then…, after that… = Спершу…, потім…, після цього…
+=1
+What is the difference between HTTP and HTTPS?
+Чим відрізняються HTTP і HTTPS?
+HTTPS is HTTP with encryption. It protects data between the browser and the server.
+HTTPS — це HTTP із шифруванням. Захищає дані між браузером і сервером.
+> It protects user data. = Це захищає дані користувача.
+=1
+What do the status codes 200, 404 and 500 mean?
+Що означають коди 200, 404 та 500?
+200 means success. 404 means the resource was not found. 500 means a server error.
+200 — успіх. 404 — ресурс не знайдено. 500 — помилка сервера.
+> It means that… = Це означає, що…
+=2
+What is the DOM?
+Що таке DOM?
+The DOM is a tree of objects that the browser creates from HTML. JavaScript can read and change it.
+DOM — дерево об'єктів, яке браузер створює з HTML. JavaScript може читати й змінювати його.
+> We can change it with JavaScript. = Ми можемо змінити це через JavaScript.
+=2
+What is the difference between cookies and localStorage?
+Чим відрізняються cookies та localStorage?
+Cookies are small and can be sent to the server with requests. localStorage is bigger and stays only in the browser.
+Cookies малі й можуть надсилатися на сервер із запитами. localStorage більший і лишається тільки в браузері.
+> …is sent to the server. = …надсилається на сервер.
+=3
+How can you make a website load faster?
+Як пришвидшити завантаження сайту?
+I optimize images, split the JavaScript bundle, use lazy loading and caching. I check the result with Lighthouse.
+Оптимізую зображення, розділяю JavaScript, використовую ліниве завантаження й кеш. Результат перевіряю в Lighthouse.
+> I check the result with… = Перевіряю результат за допомогою…
+=3
+What is XSS and how do you protect against it?
+Що таке XSS і як захиститися?
+XSS is when bad code runs on your page. I do not insert user text as HTML, and I sanitize data when HTML is needed.
+XSS — коли на сторінці виконується шкідливий код. Не вставляю текст користувача як HTML, а якщо HTML потрібен — очищую.
+> Never trust user input. = Ніколи не довіряйте введеним даним.
+`;
+QDATA.practical = `
+=1
+A button does not work. What will you do?
+Кнопка не працює. Що ви зробите?
+First I check the console for errors. Then I check that the event handler is connected and add a log or a breakpoint.
+Спершу перевіряю помилки в консолі. Потім — чи підключений обробник, ставлю лог або breakpoint.
+> First I check… = Спершу я перевіряю…
+=1
+How would you center a div?
+Як відцентрувати div?
+I make the parent a flex container with justify-content: center and align-items: center. Grid with place-items: center also works.
+Роблю батька flex-контейнером із justify-content: center та align-items: center. Також підходить grid із place-items: center.
+> One way is to… = Один зі способів —…
+=2
+The page looks broken on a phone. How do you fix it?
+Сторінка «зламана» на телефоні. Як виправити?
+I open DevTools in mobile mode, check the viewport tag and look for fixed widths. Then I use flexible sizes and media queries.
+Відкриваю DevTools у мобільному режимі, перевіряю viewport і шукаю фіксовані ширини. Потім — гнучкі розміри та медіазапити.
+> Then I test it again. = Потім тестую знову.
+=2
+You cannot finish a task before the deadline. What will you do?
+Ви не встигаєте до дедлайну. Що зробите?
+I will tell my team lead early. I will explain what is done, what is left and what I need. We can change priorities together.
+Завчасно скажу тімліду. Поясню, що зроблено, що лишилося і що мені потрібно. Разом можемо змінити пріоритети.
+> I will let you know early. = Я повідомлю завчасно.
+=2
+How do you search for a bug that you cannot reproduce?
+Як шукати баг, який не вдається відтворити?
+I ask for the steps, the browser and the device. I check logs and try the same conditions.
+Прошу кроки, браузер і пристрій. Перевіряю логи й пробую ті самі умови.
+> Can you share the steps? = Можете поділитися кроками?
+=3
+How would you build a search field that calls an API?
+Як зробити пошук із запитами до API?
+I keep the text in state and debounce the request. I cancel old requests and show loading, empty and error states.
+Тримаю текст у стані та відкладаю запит (debounce). Скасовую старі запити й показую стани завантаження, порожнього результату та помилки.
+> I would also handle… = Я б також обробив…
+`;
+QDATA.hr = `
+=1
+Why do you want to work for our company?
+Чому ви хочете працювати в нашій компанії?
+I like your product and your technologies. I want to learn from the team and be useful.
+Мені подобаються ваш продукт і технології. Хочу вчитися в команди й бути корисним.
+> I am interested in your product. = Мене цікавить ваш продукт.
+? Mention the product, the technologies and growth | Say any company is fine | Talk only about office snacks | Say you did not read about them
+! Покажіть, що дізналися про компанію.
+=1
+Where do you see yourself in three years?
+Ким ви бачите себе через три роки?
+I want to become a strong middle developer, take more responsibility and help new teammates.
+Хочу стати сильним middle-розробником, брати більше відповідальності й допомагати новачкам.
+> I would like to grow as… = Я хотів би розвиватися як…
+? Describe realistic professional growth | Joke that you want the interviewer's job | Say you will quit soon | Say you have no plans
+! Реалістичний розвиток у професії.
+=1
+What salary do you expect?
+Яку зарплату ви очікуєте?
+Based on my research, I expect between X and Y per month. I am open to discussion. Could you share your range?
+За моїми дослідженнями ринку, очікую від X до Y на місяць. Відкритий до обговорення. Можете назвати ваш діапазон?
+> I am open to discussion. = Я відкритий до обговорення.
+? Give a researched range and be open | Say "as much as possible" | Refuse to talk about it | Ask for the CEO's salary
+! Дослідіть ринок і назвіть діапазон.
+=2
+Why should we hire you?
+Чому ми маємо вас найняти?
+I know the basics well, I learn quickly and I take feedback seriously. I can start with small tasks and grow fast.
+Добре знаю основи, швидко вчуся й серйозно ставлюся до відгуків. Можу почати з малих завдань і швидко рости.
+> I can bring… to your team. = Я можу принести вашій команді…
+? Connect your skills to their needs | Say you need money | Say other candidates are bad | Say you do not know
+! Пов'яжіть свої навички з потребами компанії.
+=2
+How do you react to feedback in code review?
+Як ви реагуєте на зауваження в code review?
+I see it as a chance to learn. I ask questions if I do not understand, fix the code and remember it.
+Сприймаю як шанс навчитися. Питаю, якщо не розумію, виправляю код і запам'ятовую.
+> Thank you, I will fix it. = Дякую, я виправлю.
+? Listen, ask questions and improve | Argue about every comment | Ignore it | Take it personally
+! Відкритість до відгуку — ключова якість джуніора.
+=1
+When can you start?
+Коли ви можете почати?
+I can start next Monday. If you need another date, we can discuss it.
+Можу почати з наступного понеділка. Якщо потрібна інша дата, обговоримо.
+> I can start in two weeks. = Можу почати за два тижні.
+? Give a clear date | Say "maybe someday" | Do not answer | Ask them to guess
+! Конкретна дата показує організованість.
+=2
+How do you work in a team?
+Як ви працюєте в команді?
+I communicate openly. I share my progress, ask for help after I try myself, and help others when I can.
+Спілкуюся відкрито. Ділюся прогресом, прошу допомоги після власних спроб і допомагаю іншим, коли можу.
+> I keep the team updated. = Я тримаю команду в курсі.
+? Communicate, share progress, ask and help | Work silently for weeks | Never ask questions | Change other people's work without telling them
+! Комунікація важливіша за геройство наодинці.
+`;
+QDATA.ask = `
+=1
+What does a typical day look like in this role?
+Як виглядає типовий день на цій посаді?
+I would like to understand the daily work of a junior developer in your team.
+Я хотів би зрозуміти щоденну роботу джуніора у вашій команді.
+> I would like to understand… = Я хотів би зрозуміти…
+=1
+Will I have a mentor?
+Чи буде в мене наставник?
+I learn fast, and regular feedback would help me a lot.
+Я швидко вчуся, і регулярний відгук дуже допоміг би мені.
+> Regular feedback would help me. = Регулярний відгук допоміг би мені.
+=1
+What technologies does the team use?
+Які технології використовує команда?
+I have worked with React in my projects, and I am ready to learn more.
+У своїх проєктах я працював із React і готовий вчитися далі.
+> I am ready to learn… = Я готовий вивчати…
+=2
+How does the code review process work?
+Як відбувається перевірка коду?
+Code quality and teamwork are important to me.
+Якість коду та командна робота важливі для мене.
+> Could you tell me about…? = Чи могли б ви розповісти про…?
+=2
+What do you expect from a junior in the first three months?
+Чого ви очікуєте від джуніора в перші три місяці?
+This helps me understand the goals for the probation period.
+Це допоможе мені зрозуміти цілі на випробувальний термін.
+> What are your expectations? = Які ваші очікування?
+=2
+What are the next steps in the hiring process?
+Які наступні етапи відбору?
+Thank you for your time. I really enjoyed our conversation.
+Дякую за ваш час. Мені дуже сподобалася наша розмова.
+> Thank you for your time. = Дякую за ваш час.
+=3
+What is the biggest challenge for the team right now?
+Який зараз найбільший виклик для команди?
+I would like to know how I can help with it in the future.
+Я хотів би знати, як зможу допомогти з цим у майбутньому.
+> How can I help with it? = Чим я можу з цим допомогти?
+`;
+</script>
+<script>(function () {
+'use strict';
+// ---------- Категорії питань (нову категорію: додайте рядок тут і QDATA.ключ у data/) ----------
+const CATS = [
+  ['general','General Questions','Про себе, досвід, сильні сторони'],
+  ['html','HTML','Розмітка та семантика'],
+  ['css','CSS','Стилі та верстка'],
+  ['js','JavaScript','Мова та асинхронність'],
+  ['react','React','Компоненти та хуки'],
+  ['node','Node.js','Сервер, Express, MongoDB'],
+  ['next','Next.js','Фреймворк для React'],
+  ['git','Git & GitHub','Контроль версій'],
+  ['ts','TypeScript','Типи'],
+  ['web','Browser & Web Fundamentals','Як працює веб'],
+  ['practical','Practical Questions','Практичні ситуації'],
+  ['hr','HR Interview','Питання рекрутера'],
+  ['ask','Questions to Ask the Interviewer','Що запитати роботодавця']
+];
+const TESTS = ['general','html','css','js','react','git','hr'];
+const PHRASES = {
+  start: [['That is a good question.','Це гарне запитання.'],['Let me think for a moment.','Дайте мені хвилинку подумати.'],['Could you repeat the question, please?','Повторіть, будь ласка, запитання.']],
+  tech: [['In simple words,…','Простими словами,…'],['For example,…','Наприклад,…'],['I have used it in my project.','Я використовував це у своєму проєкті.'],['I am not sure, but I think…','Не впевнений, але думаю…']],
+  talk: [['In my experience,…','З мого досвіду,…'],['I am ready to learn.','Я готовий вчитися.'],['For example, in my last project…','Наприклад, у моєму останньому проєкті…']]
+};
+const LV = {1:'A1–A2', 2:'A2–B1', 3:'B1–B2'};
+
+// ---------- Дані ----------
+const lines = s => s.split('\n').map(x => x.trim()).filter(Boolean);
+const words = [];
+Object.entries(WORDS).forEach(([cat, c]) => lines(c.list).forEach(l => {
+  const [en, say, uk, ex, exUk, level] = l.split('|');
+  words.push({ id: cat + ':' + en, cat, en, say, uk, ex, exUk, level: +level });
+}));
+const questions = [];
+CATS.forEach(([cat]) => {
+  (QDATA[cat] || '').split(/^=(?=\d)/m).forEach(block => {
+    const l = lines(block);
+    if (l.length < 5) return;
+    const q = { cat, level: parseInt(l[0], 10), sheet: l[0].includes('s'), q: l[1], qUk: l[2], a: l[3], aUk: l[4], phrases: [] };
+    l.slice(5).forEach(x => {
+      if (x[0] === '>') q.phrases.push(x.slice(1).split(' = ').map(s => s.trim()));
+      if (x[0] === '?') q.opts = x.slice(1).split(' | ').map(s => s.trim());
+      if (x[0] === '!') q.why = x.slice(1).trim();
+    });
+    q.id = cat + ':' + q.q;
+    questions.push(q);
+  });
+});
+const gloss = GLOSSARY.split(';').map(p => p.split('=')).filter(p => p[1]).map(([t, uk]) => {
+  const safe = t.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return { t: t.trim(), uk, re: new RegExp('(^|[^a-z])' + safe + '(s|es|d|ed|ing)?($|[^a-z])', 'i') };
+});
+const terms = text => gloss.filter(g => g.re.test(text)).slice(0, 8);
+
+// ---------- Збереження ----------
+const KEY = 'it-english-trainer-v1';
+const blank = () => ({ level: 1, learned: {}, favW: {}, studied: {}, favQ: {}, tests: [], best: {} });
+let state = blank(), storageOk = true;
+try { state = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { storageOk = false; }
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); }
+  catch (e) { toast('Браузер не дозволяє зберегти прогрес.'); }
+}
+
+// ---------- Допоміжне ----------
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const byLevel = list => list.filter(x => x.level <= state.level).sort((a, b) => a.level - b.level);
+const count = (list, map) => list.filter(x => map[x.id]).length;
+const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+const bar = p => `<div class="bar" role="progressbar" aria-valuenow="${p}" aria-valuemin="0" aria-valuemax="100"><i style="width:${p}%"></i></div>`;
+const say = text => `<button type="button" class="say" data-say="${esc(text)}" aria-label="Прослухати: ${esc(text)}">🔊 Слухати</button>`;
+const back = (to, label) => `<a class="btn" href="#${to}">← ${label}</a>`;
+const tag = lv => `<span class="tag">${LV[lv]}</span>`;
+let toastTimer;
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => t.hidden = true, 3500); }
+function speak(text) {
+  if (!('speechSynthesis' in window)) return toast('Цей браузер не підтримує озвучення. Спробуйте Chrome або Safari.');
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text.replace(/…/g, ''));
+  u.lang = 'en-US';
+  const voice = speechSynthesis.getVoices().find(v => v.lang.replace('_', '-').startsWith('en-US'));
+  if (voice) u.voice = voice;
+  u.rate = state.level === 1 ? 0.75 : state.level === 2 ? 0.85 : 1;
+  u.onerror = e => { if (e.error !== 'canceled' && e.error !== 'interrupted') toast('Не вдалося озвучити. Перевірте звук або спробуйте інший браузер.'); };
+  speechSynthesis.speak(u);
+}
+
+// ---------- Сторінки ----------
+let filter = 'all', card = { i: 0, open: false, deck: [], key: '' }, test = null;
+
+function home() {
+  return `<h1>Вчимо IT-англійську крок за кроком</h1>
+  <p class="mute">Почніть із кількох слів, потім спробуйте відповісти на одне запитання вголос.</p>
+  <div class="grid big">
+    <a class="tile v" href="#vocab"><span class="glyph">Aa</span><strong>Вивчення англійських слів</strong><span>Vocabulary: ${words.length} слів, картки та тести</span></a>
+    <a class="tile i" href="#interview"><span class="glyph">?!</span><strong>Підготовка до співбесід</strong><span>Interview Preparation: ${questions.length} питань із відповідями</span></a>
+  </div>
+  <h2>Ваш прогрес: ${overall()}%</h2>${bar(overall())}`;
+}
+
+const wordSet = key => key === 'fav' ? words.filter(w => state.favW[w.id]) : key === 'all' ? words : words.filter(w => w.cat === key);
+const wordTitle = key => key === 'fav' ? 'Обрані слова' : key === 'all' ? 'Усі слова' : WORDS[key].title;
+
+function vocab() {
+  const tile = (key, sub) => {
+    const l = wordSet(key), n = count(l, state.learned);
+    return `<a class="tile" href="#vocab-${key}"><strong>${wordTitle(key)}</strong><span class="mute small">${sub}</span>${bar(pct(n, l.length))}<span class="small">Вивчено ${n} з ${l.length}</span></a>`;
+  };
+  return `${back('home', 'Головна')}<h1>Vocabulary</h1><p class="mute">Оберіть категорію.</p>
+  <div class="grid">${Object.keys(WORDS).map(k => tile(k, WORDS[k].uk)).join('')}${tile('all', 'Усе разом')}${tile('fav', 'Ваші ⭐')}</div>`;
+}
+
+function vocabHead(key, mode) {
+  const b = (m, label) => `<a class="btn ${mode === m ? 'on' : ''}" href="#vocab-${key}${m ? '-' + m : ''}">${label}</a>`;
+  return `${back('vocab', 'Категорії')}<h1>${wordTitle(key)}</h1>
+  <div class="row">${b('', 'Список')}${b('cards', 'Flashcards')}${b('test', 'Тест')}</div>`;
+}
+
+function filterBar(doneLabel) {
+  return `<div class="row" style="margin-top:12px">${[['all','Усі'],['new','Ще не ' + doneLabel],['done', doneLabel[0].toUpperCase() + doneLabel.slice(1)],['fav','⭐ Обрані']]
+    .map(([k, t]) => `<button type="button" data-filter="${k}" class="${filter === k ? 'on' : ''}">${t}</button>`).join('')}</div>`;
+}
+const applyFilter = (list, done, fav) => list.filter(x => filter === 'all' || (filter === 'new' && !done[x.id]) || (filter === 'done' && done[x.id]) || (filter === 'fav' && fav[x.id]));
+const hiddenNote = n => n > 0 ? `<p class="mute small" style="margin-top:12px">Ще ${n} складніших відкриються, коли ви підвищите «Мій рівень» угорі.</p>` : '';
+
+function wordList(key) {
+  const all = wordSet(key), shown = key === 'fav' ? all : byLevel(all), list = applyFilter(shown, state.learned, state.favW);
+  return vocabHead(key, '') + filterBar('вивчені') + (list.map(w => `<article class="item">
+    <div class="head"><div><span class="word" lang="en">${esc(w.en)}</span> <span class="mute">[${esc(w.say)}]</span><p>${esc(w.uk)}</p></div>${tag(w.level)}</div>
+    <div class="ex"><p lang="en">${esc(w.ex)}</p><p class="mute">${esc(w.exUk)}</p></div>
+    <div class="row" style="margin-top:8px">${say(w.en)}<button type="button" class="say" data-say="${esc(w.ex)}">🔊 Приклад</button>
+    <button type="button" class="say ${state.learned[w.id] ? 'on' : ''}" data-toggle="learned" data-id="${esc(w.id)}" aria-pressed="${!!state.learned[w.id]}">${state.learned[w.id] ? '✓ Вивчено' : 'Позначити вивченим'}</button>
+    <button type="button" class="say ${state.favW[w.id] ? 'on' : ''}" data-toggle="favW" data-id="${esc(w.id)}" aria-pressed="${!!state.favW[w.id]}">${state.favW[w.id] ? '⭐ В обраному' : '☆ В обране'}</button></div></article>`).join('')
+    || `<p class="item">Тут поки порожньо. ${key === 'fav' ? 'Натисніть «☆ В обране» біля будь-якого слова.' : 'Оберіть інший фільтр.'}</p>`)
+    + (key === 'fav' ? '' : hiddenNote(all.length - shown.length));
+}
+
+function cards(key) {
+  const id = key + '|' + state.level;
+  if (card.key !== id) {
+    const pool = key === 'fav' ? wordSet(key) : byLevel(wordSet(key));
+    card = { key: id, i: 0, open: false, deck: shuffle(pool).sort((a, b) => !!state.learned[a.id] - !!state.learned[b.id]) };
+  }
+  if (!card.deck.length) return vocabHead(key, 'cards') + '<p class="item">Немає слів для карток. Додайте слова в обране.</p>';
+  const w = card.deck[card.i];
+  return vocabHead(key, 'cards') + `<p class="mute small" style="margin-top:12px">Картка ${card.i + 1} з ${card.deck.length}${state.learned[w.id] ? ' · вже вивчена' : ''}</p>
+  <button type="button" class="flash" data-act="flip">${card.open
+    ? `<span class="word">${esc(w.uk)}</span><span lang="en">${esc(w.ex)}</span><span class="mute">${esc(w.exUk)}</span>`
+    : `<span class="word" lang="en">${esc(w.en)}</span><span class="mute">[${esc(w.say)}]</span><span class="small mute">Натисніть, щоб побачити переклад</span>`}</button>
+  <div class="row">${say(w.en)}<button type="button" data-act="prev">← Назад</button><button type="button" data-act="again">Ще повторю</button><button type="button" class="primary" data-act="know">Знаю ✓</button></div>`;
+}
+
+// ---------- Тести ----------
+function startWordTest(key) {
+  let pool = key === 'fav' ? wordSet(key) : byLevel(wordSet(key));
+  if (!pool.length) return null;
+  return shuffle(pool).slice(0, 10).map((w, i) => {
+    const rev = i % 2 === 1, val = x => rev ? x.en : x.uk;
+    const wrong = [...new Set(shuffle(words.filter(x => x.cat === w.cat && x.id !== w.id)).map(val))].filter(v => v !== val(w)).slice(0, 3);
+    return { prompt: rev ? w.uk : w.en, hint: rev ? 'Як це англійською?' : 'Що означає це слово?', speak: rev ? '' : w.en, right: val(w), options: shuffle([val(w), ...wrong]),
+      why: `${w.en} — ${w.uk}. Приклад: ${w.ex} (${w.exUk})`, terms: [] };
+  });
+}
+function startInterviewTest(cat) {
+  const all = questions.filter(q => q.cat === cat && q.opts);
+  let pool = byLevel(all);
+  if (pool.length < 5) pool = all;
+  return shuffle(pool).slice(0, 10).map(q => ({ prompt: q.q, hint: 'Оберіть правильну відповідь', speak: q.q, right: q.opts[0], options: shuffle(q.opts),
+    why: q.why, terms: terms(q.q + ' ' + q.opts.join(' ')), sub: q.qUk }));
+}
+function runTest(kind, key, title, backTo) {
+  const id = kind + ':' + key;
+  if (!test || test.id !== id) {
+    const items = kind === 'w' ? startWordTest(key) : startInterviewTest(key);
+    if (!items || !items.length) return `${back(backTo, 'Назад')}<p class="item">Для тесту поки немає слів.</p>`;
+    test = { id, kind, key, title, backTo, items, i: 0, correct: 0, picked: null, done: false };
+  }
+  const t = test;
+  if (t.done) {
+    const p = pct(t.correct, t.items.length);
+    return `${back(t.backTo, 'Назад')}<h1>Результат: ${esc(t.title)}</h1><div class="item"><div class="score">${p}%</div>
+    <p>Правильних відповідей: ${t.correct} з ${t.items.length}</p><p class="mute">${p >= 80 ? 'Чудовий результат!' : p >= 50 ? 'Добре. Повторіть помилки й спробуйте ще раз.' : 'Нічого страшного. Перегляньте матеріал і пройдіть ще раз.'}</p>
+    <div class="row"><button type="button" class="primary" data-act="retry">Пройти ще раз</button>${t.kind === 'q' ? '<a class="btn" href="#tests">Інший тест</a>' : '<a class="btn" href="#vocab">Інша категорія</a>'}</div></div>`;
+  }
+  const it = t.items[t.i], answered = t.picked !== null;
+  return `${back(t.backTo, 'Вийти з тесту')}<p class="mute small" style="margin-top:12px">${esc(t.title)} · ${t.i + 1} з ${t.items.length}</p>${bar(pct(t.i, t.items.length))}
+  <div class="item"><p class="label">${it.hint}</p><p class="word">${esc(it.prompt)}</p>${it.speak ? say(it.speak) : ''}
+  ${it.options.map((o, n) => `<button type="button" class="opt ${answered && o === it.right ? 'right' : answered && n === t.picked ? 'wrong' : ''}" data-opt="${n}" ${answered ? 'disabled' : ''}>${answered && o === it.right ? '✓ ' : answered && n === t.picked ? '✗ ' : ''}${esc(o)}</button>`).join('')}
+  ${answered ? `<div class="block" role="status"><strong>${it.options[t.picked] === it.right ? 'Правильно!' : 'Неправильно.'}</strong>
+    <p>${esc(it.why)}</p>${it.sub ? `<p class="mute">Запитання: ${esc(it.sub)}</p>` : ''}
+    ${it.terms.length ? `<p class="label">Складні слова</p><ul>${it.terms.map(g => `<li><span lang="en">${esc(g.t)}</span> — ${esc(g.uk)}</li>`).join('')}</ul>` : ''}
+    <button type="button" class="primary" data-act="next">${t.i + 1 < t.items.length ? 'Далі →' : 'Показати результат'}</button></div>` : ''}</div>`;
+}
+
+// ---------- Співбесіда ----------
+function interview() {
+  return `${back('home', 'Головна')}<h1>Interview Preparation</h1>
+  <div class="grid big">
+    <a class="tile i" href="#questions"><span class="glyph">Q&amp;A</span><strong>Interview Questions</strong><span>Питання та відповіді</span></a>
+    <a class="tile v" href="#tests"><span class="glyph">✓</span><strong>Interview Tests</strong><span>Тести для співбесід</span></a>
+  </div>`;
+}
+function questionCats() {
+  return `${back('interview', 'Співбесіда')}<h1>Interview Questions</h1><div class="grid">${CATS.map(([k, t, uk]) => {
+    const l = questions.filter(q => q.cat === k), n = count(l, state.studied);
+    return `<a class="tile" href="#q-${k}"><strong>${t}</strong><span class="mute small">${uk}</span>${bar(pct(n, l.length))}<span class="small">Опрацьовано ${n} з ${l.length}</span></a>`;
+  }).join('')}<a class="tile" href="#q-fav"><strong>⭐ Повернутися пізніше</strong><span class="mute small">Обрані питання: ${count(questions, state.favQ)}</span></a></div>`;
+}
+let openQ = {};
+function questionList(cat) {
+  const isFav = cat === 'fav';
+  const all = isFav ? questions.filter(q => state.favQ[q.id]) : questions.filter(q => q.cat === cat);
+  const shown = isFav ? all : byLevel(all);
+  const list = applyFilter(shown, state.studied, state.favQ);
+  const title = isFav ? 'Повернутися пізніше' : CATS.find(c => c[0] === cat)[1];
+  return `${back('questions', 'Категорії')}<h1>${title}</h1>
+  <p class="mute small">${cat === 'ask' ? 'Запитання, які ви ставите роботодавцю, і що можна додати.' : 'Спершу спробуйте відповісти вголос, потім відкрийте приклад.'}${cat === 'general' || cat === 'hr' ? ' Замініть приклади на власні факти.' : ''}</p>
+  ${filterBar('опрацьовані')}` + (list.map((q, i) => {
+    const phr = PHRASES[['general','hr','ask','practical'].includes(q.cat) ? 'talk' : 'tech'];
+    const tr = terms(q.q + ' ' + q.a);
+    const extra = [phr[i % phr.length], PHRASES.start[i % PHRASES.start.length]];
+    return `<article class="item"><details data-q="${esc(q.id)}" ${openQ[q.id] ? 'open' : ''}><summary>
+      <span class="row">${tag(q.level)}${q.sheet ? '<span class="tag sheet">з вашої таблиці</span>' : ''}${state.studied[q.id] ? '<span class="tag done">✓ опрацьовано</span>' : ''}${state.favQ[q.id] ? '⭐' : ''}</span>
+      <p lang="en">${esc(q.q)}</p><p class="mute" style="font-weight:400">${esc(q.qUk)}</p><span class="small mute">Показати або сховати відповідь</span></summary>
+      <div class="block">${say(q.q)}</div>
+      <div class="block ex"><p class="label">${cat === 'ask' ? 'Що можна додати' : 'Приклад відповіді'}</p><p lang="en">${esc(q.a)}</p>${say(q.a)}<p class="mute">${esc(q.aUk)}</p></div>
+      ${tr.length ? `<div class="block"><p class="label">Складні слова та терміни</p><ul>${tr.map(g => `<li><span lang="en">${esc(g.t)}</span> — ${esc(g.uk)}</li>`).join('')}</ul></div>` : ''}
+      <div class="block"><p class="label">Корисні фрази</p><ul>${q.phrases.concat(extra).map(([e, u]) => `<li><span lang="en">${esc(e)}</span> — <span class="mute">${esc(u || '')}</span></li>`).join('')}</ul></div>
+    </details><div class="row" style="margin-top:8px">
+      <button type="button" class="say ${state.studied[q.id] ? 'on' : ''}" data-toggle="studied" data-id="${esc(q.id)}" aria-pressed="${!!state.studied[q.id]}">${state.studied[q.id] ? '✓ Опрацьовано' : 'Позначити опрацьованим'}</button>
+      <button type="button" class="say ${state.favQ[q.id] ? 'on' : ''}" data-toggle="favQ" data-id="${esc(q.id)}" aria-pressed="${!!state.favQ[q.id]}">${state.favQ[q.id] ? '⭐ В обраному' : '☆ Повернутися пізніше'}</button></div></article>`;
+  }).join('') || `<p class="item">Тут поки порожньо. ${isFav ? 'Натисніть «☆ Повернутися пізніше» біля будь-якого питання.' : 'Оберіть інший фільтр.'}</p>`)
+  + (isFav ? '' : hiddenNote(all.length - shown.length));
+}
+function testCats() {
+  return `${back('interview', 'Співбесіда')}<h1>Interview Tests</h1><p class="mute">До 10 питань у кожному тесті.</p><div class="grid">${TESTS.map(k => {
+    const best = state.best['q:' + k];
+    return `<a class="tile" href="#test-${k}"><strong>${CATS.find(c => c[0] === k)[1].replace(' Questions', '').replace(' & GitHub', '')}</strong><span class="small mute">${best === undefined ? 'Ще не проходили' : 'Найкращий результат: ' + best + '%'}</span></a>`;
+  }).join('')}</div>`;
+}
+
+// ---------- Прогрес ----------
+const testsScore = () => Math.round(TESTS.reduce((s, k) => s + (state.best['q:' + k] || 0), 0) / TESTS.length);
+const overall = () => Math.round((pct(count(words, state.learned), words.length) + pct(count(questions, state.studied), questions.length) + testsScore()) / 3);
+function progress() {
+  const w = count(words, state.learned), q = count(questions, state.studied);
+  const row = (t, sub, p) => `<div class="item"><strong>${t}</strong><p class="mute small">${sub}</p>${bar(p)}</div>`;
+  return `${back('home', 'Головна')}<h1>Мій прогрес</h1><div class="score">${overall()}%</div>
+  <p class="mute small">Загальний прогрес — середнє з трьох показників: слова, питання, тести.</p>
+  ${row('Вивчені слова', w + ' з ' + words.length, pct(w, words.length))}
+  ${row('Опрацьовані питання', q + ' з ' + questions.length, pct(q, questions.length))}
+  ${row('Тести для співбесід', 'Середній найкращий результат за ' + TESTS.length + ' категоріями: ' + testsScore() + '%', testsScore())}
+  <h2>Останні тести</h2>${state.tests.length ? '<div class="item">' + state.tests.slice(0, 8).map(t => `<p>${esc(t.date)} · ${esc(t.title)}: <strong>${pct(t.correct, t.total)}%</strong> (${esc(t.correct)} з ${esc(t.total)})</p>`).join('') + '</div>' : '<p class="item">Тут з\'являться результати після першого тесту.</p>'}
+  <h2>Резервна копія</h2><p class="mute small">Прогрес зберігається лише в цьому браузері. Щоб перенести його на інший пристрій, скопіюйте текст і вставте його там.</p>
+  <textarea id="backup" aria-label="Резервна копія прогресу" placeholder="Вставте сюди збережений текст"></textarea>
+  <div class="row"><button type="button" data-act="export">Скопіювати прогрес</button><button type="button" data-act="import">Відновити з тексту</button>
+  <button type="button" data-act="reset">Скинути прогрес</button></div>`;
+}
+
+// ---------- Маршрутизація ----------
+function page() {
+  const r = location.hash.slice(1) || 'home';
+  let m;
+  if (r === 'vocab') return vocab();
+  if ((m = r.match(/^vocab-([a-z]+?)(?:-(cards|test))?$/)) && (WORDS[m[1]] || m[1] === 'all' || m[1] === 'fav')) {
+    if (m[2] === 'cards') return cards(m[1]);
+    if (m[2] === 'test') return runTest('w', m[1], 'Слова: ' + wordTitle(m[1]), 'vocab-' + m[1]);
+    return wordList(m[1]);
+  }
+  if (r === 'interview') return interview();
+  if (r === 'questions') return questionCats();
+  if ((m = r.match(/^q-([a-z]+)$/)) && (m[1] === 'fav' || CATS.some(c => c[0] === m[1]))) return questionList(m[1]);
+  if (r === 'tests') return testCats();
+  if ((m = r.match(/^test-([a-z]+)$/)) && TESTS.includes(m[1])) return runTest('q', m[1], CATS.find(c => c[0] === m[1])[1], 'tests');
+  if (r === 'progress') return progress();
+  return home();
+}
+function render() { $('#view').innerHTML = page(); }
+window.addEventListener('hashchange', () => { filter = 'all'; test = null; card.key = ''; openQ = {}; if ('speechSynthesis' in window) speechSynthesis.cancel(); render(); window.scrollTo(0, 0); });
+
+document.addEventListener('toggle', e => { if (e.target.dataset && e.target.dataset.q) openQ[e.target.dataset.q] = e.target.open; }, true);
+let resetArmed = false;
+document.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  const d = b.dataset;
+  if (d.say !== undefined) return speak(d.say);
+  if (d.filter) { filter = d.filter; return render(); }
+  if (d.toggle) {
+    const map = state[d.toggle];
+    if (map[d.id]) delete map[d.id]; else map[d.id] = 1;
+    save(); const y = window.scrollY; render(); window.scrollTo(0, y); return;
+  }
+  if (d.opt !== undefined && test && test.picked === null) {
+    test.picked = +d.opt;
+    if (test.items[test.i].options[test.picked] === test.items[test.i].right) test.correct++;
+    return render();
+  }
+  switch (d.act) {
+    case 'flip': card.open = !card.open; break;
+    case 'prev': card.i = (card.i - 1 + card.deck.length) % card.deck.length; card.open = false; break;
+    case 'know': case 'again': {
+      const id = card.deck[card.i].id;
+      if (d.act === 'know') state.learned[id] = 1; else delete state.learned[id];
+      save(); card.i = (card.i + 1) % card.deck.length; card.open = false; break;
+    }
+    case 'next':
+      if (test.i + 1 < test.items.length) { test.i++; test.picked = null; }
+      else {
+        test.done = true;
+        const p = pct(test.correct, test.items.length);
+        state.tests.unshift({ title: test.title, correct: test.correct, total: test.items.length, date: new Date().toLocaleDateString('uk-UA') });
+        state.tests = state.tests.slice(0, 20);
+        state.best[test.id] = Math.max(state.best[test.id] || 0, p);
+        save();
+      }
+      break;
+    case 'retry': test = null; break;
+    case 'export': {
+      const box = $('#backup'); box.value = JSON.stringify(state);
+      const manual = () => { box.select(); toast('Виділено. Скопіюйте вручну.'); };
+      if (navigator.clipboard) navigator.clipboard.writeText(box.value).then(() => toast('Скопійовано.'), manual); else manual();
+      return;
+    }
+    case 'import': {
+      try {
+        const data = JSON.parse($('#backup').value);
+        if (!data || typeof data.learned !== 'object' || !Array.isArray(data.tests)) throw 0;
+        state = Object.assign(blank(), data); save(); $('#level').value = state.level; toast('Прогрес відновлено.');
+      } catch (err) { return toast('Не вдалося прочитати. Вставте повний скопійований текст.'); }
+      break;
+    }
+    case 'reset':
+      if (!resetArmed) { resetArmed = true; b.textContent = 'Натисніть ще раз, щоб видалити все'; setTimeout(() => resetArmed = false, 4000); return; }
+      resetArmed = false; state = blank(); save(); $('#level').value = 1; break;
+    default: return;
+  }
+  render();
+});
+$('#level').value = state.level;
+$('#level').addEventListener('change', e => { state.level = +e.target.value; save(); card.key = ''; test = null; render(); });
+render();
+if (!storageOk) toast('Збереження прогресу в цьому браузері вимкнене.');
+window.__data = { words, questions, TESTS };
+})();
+</script>
